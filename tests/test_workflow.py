@@ -1,0 +1,207 @@
+"""Pruebas de comportamiento en copias temporales; nunca aprueban el proyecto real."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="odiseo test ")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / "proyecto con espacios"
+        shutil.copytree(PROJECT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "node_modules"))
+
+    def run_control(self, command, *args, success=True):
+        result = subprocess.run([sys.executable, str(self.root / "scripts/workflow.py"), command, *args],
+                                cwd=self.temp.name, text=True, capture_output=True)
+        if success:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result
+
+    def data(self):
+        return json.loads((self.root / "odiseo.settings.json").read_text())
+
+    def write_data(self, data):
+        (self.root / "odiseo.settings.json").write_text(json.dumps(data))
+
+    def complete_stage(self, name):
+        stage = self.data()["stages"][name]
+        paths = [self.root / stage["directory"] / stage["output"]]
+        paths += [self.root / p for p in stage["contracts"]]
+        for path in paths:
+            path.write_text(path.read_text().replace("<!-- ODISEO:PENDING -->", "Fixture sintética para pruebas del control."))
+
+    def approve_stage(self, name):
+        self.run_control("state", name, "in_progress")
+        self.complete_stage(name)
+        self.run_control("state", name, "in_review")
+        self.run_control("approve", name, "--by", "Profesional de prueba")
+
+    def approve_specification(self):
+        for name in ("discovery", "requirements", "design", "architecture", "specification"):
+            self.approve_stage(name)
+
+    def approve_execution(self, name):
+        self.run_control("state", name, "planning", "--execution")
+        layer = self.data()["execution"][name]
+        plan = self.root / layer["planFile"]
+        plan.write_text("# Plan sintético\n\nFeature REQ-001; implementar y verificar suma.\n")
+        self.run_control("state", name, "plan_review", "--execution")
+        self.run_control("approve-plan", name, "--execution", "--by", "Profesional de prueba")
+        (self.root / name / "example.py").write_text("def add(a, b):\n    return a + b\n")
+        self.run_control("state", name, "testing", "--execution")
+        self.run_control("state", name, "in_review", "--execution")
+        (self.root / layer["evidenceFile"]).write_text("# Evidencia sintética\n\nFixture del control; no representa pruebas del producto.\n")
+        self.run_control("approve", name, "--execution", "--by", "Profesional de prueba")
+
+    def test_initial_project_is_valid_but_requirements_are_blocked(self):
+        self.run_control("validate")
+        self.run_control("check", "discovery")
+        result = self.run_control("check", "requirements", success=False)
+        self.assertIn("discovery no está aprobada", result.stderr)
+        self.run_control("check", "discovery", "--approved", success=False)
+
+    def test_rejects_shortcuts_and_unfinished_templates_without_writing(self):
+        original = (self.root / "odiseo.settings.json").read_bytes()
+        self.run_control("state", "discovery", "approved", success=False)
+        self.assertEqual(original, (self.root / "odiseo.settings.json").read_bytes())
+        self.run_control("state", "discovery", "in_progress")
+        self.run_control("state", "discovery", "in_review")
+        self.run_control("approve", "discovery", "--by", "Prueba", success=False)
+        self.complete_stage("discovery")
+        self.run_control("approve", "discovery", success=False)
+        self.assertEqual(self.data()["stages"]["discovery"]["status"], "in_review")
+
+    def test_approval_records_exact_hash_and_unlocks_next_stage(self):
+        self.approve_stage("discovery")
+        stage = self.data()["stages"]["discovery"]
+        path = self.root / stage["directory"] / stage["output"]
+        expected = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertEqual(stage["approval"]["documentHash"], expected)
+        self.assertEqual(stage["approval"]["approvedBy"], "Profesional de prueba")
+        self.assertTrue(stage["approval"]["approvedAt"].endswith("Z"))
+        self.run_control("check", "requirements")
+        self.run_control("state", "discovery", "in_progress", success=False)
+
+    def test_modified_approved_mother_blocks_recursively_without_mutating(self):
+        self.approve_specification()
+        stage = self.data()["stages"]["discovery"]
+        path = self.root / stage["directory"] / stage["output"]
+        path.write_text(path.read_text() + "\nCambio posterior.\n")
+        original = (self.root / "odiseo.settings.json").read_bytes()
+        self.run_control("check", "frontend", "--execution", success=False)
+        self.run_control("validate", success=False)
+        self.assertEqual(original, (self.root / "odiseo.settings.json").read_bytes())
+
+    def test_auxiliary_contract_changes_are_detected_but_raw_material_is_not_a_contract(self):
+        self.approve_specification()
+        raw = self.root / "stages/01-discovery/docs/client-brief.md"
+        raw.write_text(raw.read_text() + "\nNota adicional.\n")
+        self.run_control("check", "specification", "--approved")
+        contract = self.root / "stages/05-specification/docs/openapi.yaml"
+        contract.write_text(contract.read_text() + "\nx-change: true\n")
+        self.run_control("check", "frontend", "--execution", success=False)
+
+    def test_rejection_requires_reason_and_can_be_corrected(self):
+        self.run_control("state", "discovery", "in_progress")
+        self.run_control("state", "discovery", "in_review")
+        self.run_control("reject", "discovery", "--by", "Prueba", success=False)
+        self.run_control("reject", "discovery", "--by", "Prueba", "--reason", "Corregir alcance")
+        self.assertEqual(self.data()["stages"]["discovery"]["status"], "rejected")
+        self.run_control("state", "discovery", "in_progress")
+
+    def test_invalidation_propagates_to_started_work_and_preserves_pending(self):
+        self.approve_specification()
+        self.run_control("state", "frontend", "planning", "--execution")
+        self.run_control("invalidate", "discovery", "--reason", "Cambio de alcance")
+        data = self.data()
+        for name in ("discovery", "requirements", "design", "architecture", "specification"):
+            self.assertEqual(data["stages"][name]["status"], "outdated")
+            self.assertIsNone(data["stages"][name]["approval"])
+            self.assertIn("previousApproval", data["stages"][name]["history"][-1])
+        self.assertEqual(data["execution"]["frontend"]["status"], "outdated")
+        self.assertEqual(data["execution"]["backend"]["status"], "pending")
+        self.assertEqual(data["stages"]["delivery"]["status"], "pending")
+        self.run_control("validate")
+        self.run_control("state", "requirements", "in_progress", success=False)
+        self.run_control("state", "discovery", "in_progress")
+
+    def test_implementation_requires_a_reviewed_unchanged_plan(self):
+        self.approve_specification()
+        self.run_control("state", "frontend", "planning", "--execution")
+        self.run_control("state", "frontend", "plan_review", "--execution")
+        self.run_control("state", "frontend", "implementing", "--execution", success=False)
+        self.run_control("approve-plan", "frontend", "--execution", "--by", "Prueba", success=False)
+        plan = self.root / self.data()["execution"]["frontend"]["planFile"]
+        plan.write_text("Plan sintético completo\n")
+        self.run_control("approve-plan", "frontend", "--execution", "--by", "Prueba")
+        plan.write_text("Cambio al plan aprobado\n")
+        self.run_control("state", "frontend", "testing", "--execution", success=False)
+        self.run_control("validate", success=False)
+
+    def test_delivery_needs_both_layers_and_detects_code_and_evidence_changes(self):
+        self.approve_specification()
+        self.run_control("check", "delivery", success=False)
+        self.approve_execution("frontend")
+        self.run_control("check", "delivery", success=False)
+        self.approve_execution("backend")
+        self.approve_stage("delivery")
+        self.run_control("validate")
+        code = self.root / "frontend/example.py"
+        original = code.read_text()
+        code.write_text(original + "\n# modificado\n")
+        self.run_control("check", "delivery", "--approved", success=False)
+        code.write_text(original)
+        evidence = self.root / self.data()["execution"]["frontend"]["evidenceFile"]
+        evidence.write_text(evidence.read_text() + "\nCambio de evidencia.\n")
+        self.run_control("check", "delivery", "--approved", success=False)
+        self.run_control("invalidate", "frontend", "--execution", "--reason", "Revisar resultado")
+        data = self.data()
+        self.assertEqual(data["execution"]["frontend"]["status"], "outdated")
+        self.assertEqual(data["stages"]["delivery"]["status"], "outdated")
+        self.assertEqual(data["execution"]["backend"]["status"], "approved")
+        self.run_control("validate")
+
+    def test_graph_cycles_and_paths_outside_project_are_rejected(self):
+        data = self.data()
+        data["stages"]["discovery"]["requires"] = ["delivery"]
+        self.write_data(data)
+        result = self.run_control("validate", success=False)
+        self.assertIn("Ciclo", result.stderr)
+        data["stages"]["discovery"]["requires"] = []
+        data["stages"]["specification"]["contracts"] = ["../outside.md"]
+        self.write_data(data)
+        self.run_control("validate", success=False)
+
+    def test_private_initializer_restores_missing_resources_without_overwriting(self):
+        private = self.root / ".ai-private"
+        shutil.rmtree(private)
+        script = self.root / "scripts/init-private.sh"
+        subprocess.run(["bash", str(script)], check=True, capture_output=True)
+        config = private / "config/providers.json"
+        config.write_text('{"custom": true}\n')
+        subprocess.run(["bash", str(script)], check=True, capture_output=True)
+        self.assertEqual(json.loads(config.read_text()), {"custom": True})
+        self.assertTrue((private / "planning/frontend/PLAN.md").is_file())
+
+    def test_bash_wrappers_work_outside_project_with_spaces(self):
+        result = subprocess.run(["bash", str(self.root / "scripts/check-stage.sh"), "discovery"],
+                                cwd=self.temp.name, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run(["bash", str(self.root / "scripts/execution-state.sh"), "frontend", "planning"],
+                                cwd=self.temp.name, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

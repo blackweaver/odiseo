@@ -1,0 +1,21 @@
+# Espacio local de ejecución; los recursos iniciales están en templates/ai-private/.
+.ai-private/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+dist/
+build/
+.next/
+coverage/
+playwright-report/
+test-results/
+# Las evidencias de entrega sí se versionan.
+!stages/06-delivery/docs/test-results/
+!stages/06-delivery/docs/test-results/**
+*.log
+.odiseo-*.tmp

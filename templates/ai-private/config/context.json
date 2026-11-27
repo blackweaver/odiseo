@@ -1,0 +1,58 @@
+{
+  "note": "Configuración declarativa para integrar con ai-cli; estos controles no recopilan ni envían contexto.",
+  "exclude": [
+    ".env",
+    ".env.*",
+    ".ai-private/sessions/**",
+    ".ai-private/logs/**"
+  ],
+  "planning": {
+    "include": [
+      "approved-specification",
+      "relevant-requirements",
+      "architecture",
+      "repository-tree",
+      "git-status"
+    ]
+  },
+  "feature": {
+    "include": [
+      "approved-planning",
+      "relevant-specification",
+      "coding-rules",
+      "relevant-source-files"
+    ]
+  },
+  "review": {
+    "include": [
+      "approved-planning",
+      "acceptance-criteria",
+      "git-diff",
+      "testing-rules",
+      "security-rules"
+    ]
+  },
+  "debug": {
+    "include": [
+      "reproduction",
+      "relevant-source-files",
+      "relevant-specification",
+      "sanitized-errors"
+    ]
+  },
+  "refactor": {
+    "include": [
+      "approved-planning",
+      "relevant-source-files",
+      "architecture",
+      "existing-tests"
+    ]
+  },
+  "testing": {
+    "include": [
+      "acceptance-criteria",
+      "relevant-source-files",
+      "testing-rules"
+    ]
+  }
+}

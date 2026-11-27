@@ -1,0 +1,7 @@
+# <!-- ODISEO:PENDING -->
+# Completar cuando el contrato de API esté definido; no se inventan endpoints.
+openapi: 3.0.3
+info:
+  title: API del proyecto — pendiente de especificar
+  version: 0.1.0
+paths: {}

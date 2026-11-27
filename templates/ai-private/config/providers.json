@@ -1,0 +1,13 @@
+{
+  "default": null,
+  "tasks": {
+    "planning": null,
+    "feature": null,
+    "review": null,
+    "debug": null,
+    "refactor": null,
+    "testing": null
+  },
+  "fallbacks": {},
+  "adapters": {}
+}
