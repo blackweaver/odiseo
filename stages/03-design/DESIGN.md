@@ -9,81 +9,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## 1. Resumen ejecutivo
+## Estructura y recorrido
 
-Sintetizar el resultado de la etapa cuando exista información validada.
+Secciones de la página, orden de lectura, navegación y acción principal.
 
-## 2. Objetivo
+## Identidad y recursos
 
-Definir la experiencia, los flujos, la identidad visual y las interacciones.
+Logo, background, colores, tipografía y referencias visuales disponibles en docs/.
 
-## 3. Alcance
+## Comportamiento y accesibilidad
 
-Definir qué se incluye y qué queda fuera de esta etapa.
+Adaptación a pantallas, interacciones, estados y uso por teclado según los requisitos.
 
-## 4. Documentos de entrada
+## Decisiones y dudas
 
-Referenciar documentos madre aprobados y materiales utilizados, con versión o fecha.
+Enlazar bocetos o imágenes si existen y aclarar qué queda por resolver.
 
-## 5. Conocimiento consolidado
+## Fuentes y cambios
 
-### Flujos de usuario y navegación
-
-Pendiente de definir con el proyecto.
-
-### Pantallas y estados
-
-Pendiente de definir con el proyecto.
-
-### Sistema visual y componentes
-
-Pendiente de definir con el proyecto.
-
-### Contenido y mensajes
-
-Pendiente de definir con el proyecto.
-
-### Accesibilidad y adaptación
-
-Pendiente de definir con el proyecto.
-
-### Vínculos entre diseño y requisitos
-
-Pendiente de definir con el proyecto.
-
-## 6. Decisiones
-
-Registrar identificador, decisión, responsable, fundamento y fuente.
-
-## 7. Restricciones
-
-Documentar restricciones reales de negocio, tecnología, presupuesto y plazos.
-
-## 8. Dependencias
-
-Etapas previas: requirements. Consultar el grafo vigente en el JSON.
-
-## 9. Riesgos
-
-Registrar probabilidad, impacto, mitigación y responsable cuando se conozcan.
-
-## 10. Criterios de aceptación
-
-- [ ] Flujos de usuario y navegación definidos y revisables.
-- [ ] Pantallas y estados definidos y revisables.
-- [ ] Sistema visual y componentes definidos y revisables.
-- [ ] Contenido y mensajes definidos y revisables.
-- [ ] Accesibilidad y adaptación definidos y revisables.
-- [ ] Vínculos entre diseño y requisitos definidos y revisables.
-
-## 11. Preguntas pendientes
-
-Registrar lo que falta resolver. Indicar expresamente si una pregunta bloquea la etapa.
-
-## 12. Referencias
-
-Enlazar archivos y fuentes utilizadas; distinguir evidencia de hipótesis.
-
-## 13. Registro de cambios
-
-- 0.1.0: plantilla inicial; sin decisiones de producto ni aprobación.
+Enlazar los materiales utilizados y los documentos madre de entrada.
+- 0.1.0: plantilla breve, pendiente de consolidar y revisar.

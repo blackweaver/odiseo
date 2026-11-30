@@ -22,9 +22,9 @@ Definir qué debe hacer el producto y cómo se verificará.
 1. Si ya está aprobada, explicar el cambio solicitado e invalidarla antes de editarla. No modificar aprobaciones anteriores.
 2. Ejecutar `bash scripts/stage-state.sh requirements in_progress` cuando la transición sea necesaria. Si ya está in_progress, continuar sin repetirla.
 3. Revisar las entradas, señalar contradicciones y preguntar solo por vacíos que impidan consolidar un contrato útil. Registrar supuestos como tales.
-4. Ordenar insumos en docs/ y completar el documento madre, conservando sus metadatos y secciones comunes.
+4. Leer los materiales disponibles en docs/ con sus nombres originales y consolidar el documento madre. No crear subcarpetas ni exigir plantillas auxiliares. Si faltan datos que bloqueen la etapa, pedirlos de forma concreta; ajustar la profundidad al tamaño del proyecto.
 5. Cubrir los temas de aceptación indicados debajo. Citar materiales y dejar explícitos riesgos y preguntas sin resolver.
-6. Completar también los archivos declarados en `contracts`. Retirar `<!-- ODISEO:PENDING -->` de cada plantilla solo cuando tenga contenido real.
+6. El único entregable obligatorio es el documento madre. Completar auxiliares solo si el proyecto los necesita y están declarados en `contracts`. Retirar `<!-- ODISEO:PENDING -->` cuando el contenido esté consolidado; agregar materiales no equivale a aprobar la etapa.
 7. Actualizar versión y changelog si corresponde. Ejecutar `bash scripts/stage-state.sh requirements in_review` y `bash scripts/validate-project.sh`.
 8. Informar el entregable y lo que requiere revisión humana. Si ocurre un error operativo, registrar failed con su motivo; los vacíos de información no son automáticamente un fallo de ejecución.
 

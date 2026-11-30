@@ -9,81 +9,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## 1. Resumen ejecutivo
+## Alcance y prioridades
 
-Sintetizar el resultado de la etapa cuando exista información validada.
+Qué debe cumplir la primera versión y qué queda para después.
 
-## 2. Objetivo
+## Requisitos verificables
 
-Definir qué debe hacer el producto y cómo se verificará.
+Asignar REQ-001, REQ-002, etc. a funciones o condiciones observables; incluir calidad y accesibilidad cuando correspondan.
 
-## 3. Alcance
+## Criterios de aceptación
 
-Definir qué se incluye y qué queda fuera de esta etapa.
+Explicar cómo se comprobará cada requisito. Las reglas de negocio se incluyen aquí si existen.
 
-## 4. Documentos de entrada
+## Decisiones y dudas
 
-Referenciar documentos madre aprobados y materiales utilizados, con versión o fecha.
+Registrar restricciones, decisiones y preguntas que realmente afecten la siguiente etapa.
 
-## 5. Conocimiento consolidado
+## Fuentes y cambios
 
-### Requisitos funcionales REQ-xxx
-
-Pendiente de definir con el proyecto.
-
-### Requisitos no funcionales NFR-xxx
-
-Pendiente de definir con el proyecto.
-
-### Reglas de negocio BR-xxx
-
-Pendiente de definir con el proyecto.
-
-### Historias de usuario
-
-Pendiente de definir con el proyecto.
-
-### Priorización y alcance del MVP
-
-Pendiente de definir con el proyecto.
-
-### Trazabilidad y criterios de aceptación
-
-Pendiente de definir con el proyecto.
-
-## 6. Decisiones
-
-Registrar identificador, decisión, responsable, fundamento y fuente.
-
-## 7. Restricciones
-
-Documentar restricciones reales de negocio, tecnología, presupuesto y plazos.
-
-## 8. Dependencias
-
-Etapas previas: discovery. Consultar el grafo vigente en el JSON.
-
-## 9. Riesgos
-
-Registrar probabilidad, impacto, mitigación y responsable cuando se conozcan.
-
-## 10. Criterios de aceptación
-
-- [ ] Requisitos funcionales REQ-xxx definidos y revisables.
-- [ ] Requisitos no funcionales NFR-xxx definidos y revisables.
-- [ ] Reglas de negocio BR-xxx definidos y revisables.
-- [ ] Historias de usuario definidos y revisables.
-- [ ] Priorización y alcance del MVP definidos y revisables.
-- [ ] Trazabilidad y criterios de aceptación definidos y revisables.
-
-## 11. Preguntas pendientes
-
-Registrar lo que falta resolver. Indicar expresamente si una pregunta bloquea la etapa.
-
-## 12. Referencias
-
-Enlazar archivos y fuentes utilizadas; distinguir evidencia de hipótesis.
-
-## 13. Registro de cambios
-
-- 0.1.0: plantilla inicial; sin decisiones de producto ni aprobación.
+Enlazar los materiales utilizados y los documentos madre de entrada.
+- 0.1.0: plantilla breve, pendiente de consolidar y revisar.

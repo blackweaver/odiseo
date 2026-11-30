@@ -1,0 +1,130 @@
+{
+  "project": {
+    "name": "odiseo-project",
+    "version": "0.1.0",
+    "methodology": "odiseo",
+    "workflowVersion": "1.0.0"
+  },
+  "policies": {
+    "humanApprovalRequired": true,
+    "allowAutomaticApproval": false,
+    "invalidateDependentStages": true,
+    "verifyDocumentIntegrity": true
+  },
+  "stages": {
+    "discovery": {
+      "order": 1,
+      "status": "pending",
+      "skill": ".agents/skills/discovery/SKILL.md",
+      "directory": "stages/01-discovery",
+      "output": "DISCOVERY.md",
+      "materials": "docs/",
+      "requires": [],
+      "contracts": [],
+      "approval": null,
+      "history": []
+    },
+    "requirements": {
+      "order": 2,
+      "status": "pending",
+      "skill": ".agents/skills/requirements/SKILL.md",
+      "directory": "stages/02-requirements",
+      "output": "REQUIREMENTS.md",
+      "materials": "docs/",
+      "requires": [
+        "discovery"
+      ],
+      "contracts": [],
+      "approval": null,
+      "history": []
+    },
+    "design": {
+      "order": 3,
+      "status": "pending",
+      "skill": ".agents/skills/design/SKILL.md",
+      "directory": "stages/03-design",
+      "output": "DESIGN.md",
+      "materials": "docs/",
+      "requires": [
+        "requirements"
+      ],
+      "contracts": [],
+      "approval": null,
+      "history": []
+    },
+    "architecture": {
+      "order": 4,
+      "status": "pending",
+      "skill": ".agents/skills/architecture/SKILL.md",
+      "directory": "stages/04-architecture",
+      "output": "ARCHITECTURE.md",
+      "materials": "docs/",
+      "requires": [
+        "requirements",
+        "design"
+      ],
+      "contracts": [],
+      "approval": null,
+      "history": []
+    },
+    "specification": {
+      "order": 5,
+      "status": "pending",
+      "skill": ".agents/skills/specification/SKILL.md",
+      "directory": "stages/05-specification",
+      "output": "SPECIFICATION.md",
+      "materials": "docs/",
+      "requires": [
+        "requirements",
+        "design",
+        "architecture"
+      ],
+      "contracts": [],
+      "approval": null,
+      "history": []
+    },
+    "delivery": {
+      "order": 6,
+      "status": "pending",
+      "skill": ".agents/skills/delivery/SKILL.md",
+      "directory": "stages/06-delivery",
+      "output": "DELIVERY.md",
+      "materials": "docs/",
+      "requires": [
+        "specification"
+      ],
+      "contracts": [],
+      "approval": null,
+      "history": [],
+      "requiresExecution": [
+        "frontend"
+      ]
+    }
+  },
+  "execution": {
+    "frontend": {
+      "directory": "frontend",
+      "status": "pending",
+      "requires": [
+        "specification"
+      ],
+      "planFile": ".ai-private/planning/frontend/PLAN.md",
+      "evidenceFile": "stages/06-delivery/docs/frontend-evidence.md",
+      "planApproval": null,
+      "approval": null,
+      "history": []
+    },
+    "backend": {
+      "directory": "backend",
+      "status": "pending",
+      "requires": [
+        "specification"
+      ],
+      "planFile": ".ai-private/planning/backend/PLAN.md",
+      "evidenceFile": "stages/06-delivery/docs/backend-evidence.md",
+      "planApproval": null,
+      "approval": null,
+      "history": []
+    }
+  }
+}

@@ -29,7 +29,8 @@ EXECUTION_TRANSITIONS = {
     "changes_requested": {"implementing", "planning"},
     "outdated": {"planning"}, "failed": {"planning"}, "approved": set(),
 }
-IGNORED = {".git", "node_modules", "__pycache__", ".next", "dist", "build", "coverage", ".venv"}
+IGNORED = {".git", "node_modules", "__pycache__", ".next", "dist", "build", "coverage", ".venv",
+           "test-results", "playwright-report", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".cache", ".coverage"}
 
 
 class WorkflowError(Exception):
@@ -64,7 +65,7 @@ def source_snapshot(layer):
     files = []
     for path in directory.rglob("*"):
         parts = path.relative_to(directory).parts
-        if any(part in IGNORED or part == ".DS_Store" or part.startswith(".env") for part in parts):
+        if any(part in IGNORED or part == ".DS_Store" or part.startswith(".env") or part.endswith(".log") for part in parts):
             continue
         require(not path.is_symlink(), "No se aprueban enlaces simbólicos en código: " + str(path))
         if path.is_file():

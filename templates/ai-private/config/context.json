@@ -1,8 +1,12 @@
 {
-  "note": "Configuración declarativa para integrar con ai-cli; estos controles no recopilan ni envían contexto.",
+  "note": "Selección activa de contexto por familia de tareas. El runtime siempre incorpora AGENTS.md, reglas comunes, especificación aprobada y, salvo planning, el plan aprobado de la capa. Ninguna exclusión puede quitar un contrato obligatorio.",
+  "maxChars": 120000,
+  "maxFileChars": 16000,
+  "maxSourceFiles": 30,
   "exclude": [
     ".env",
     ".env.*",
+    "**/.env*",
     ".ai-private/sessions/**",
     ".ai-private/logs/**"
   ],
@@ -10,6 +14,7 @@
     "include": [
       "approved-specification",
       "relevant-requirements",
+      "design",
       "architecture",
       "repository-tree",
       "git-status"
@@ -20,6 +25,7 @@
       "approved-planning",
       "relevant-specification",
       "coding-rules",
+      "testing-rules",
       "relevant-source-files"
     ]
   },
@@ -27,22 +33,29 @@
     "include": [
       "approved-planning",
       "acceptance-criteria",
+      "execution-evidence",
       "git-diff",
       "testing-rules",
-      "security-rules"
+      "security-rules",
+      "relevant-source-files"
     ]
   },
   "debug": {
     "include": [
       "reproduction",
+      "review-findings",
+      "execution-evidence",
       "relevant-source-files",
       "relevant-specification",
-      "sanitized-errors"
+      "sanitized-errors",
+      "testing-rules"
     ]
   },
   "refactor": {
     "include": [
       "approved-planning",
+      "review-findings",
+      "execution-evidence",
       "relevant-source-files",
       "architecture",
       "existing-tests"
@@ -53,6 +66,13 @@
       "acceptance-criteria",
       "relevant-source-files",
       "testing-rules"
+    ]
+  },
+  "consultation": {
+    "include": [
+      "repository-tree",
+      "git-status",
+      "git-diff"
     ]
   }
 }

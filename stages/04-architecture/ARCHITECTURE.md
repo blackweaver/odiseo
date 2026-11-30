@@ -9,81 +9,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## 1. Resumen ejecutivo
+## Solución técnica
 
-Sintetizar el resultado de la etapa cuando exista información validada.
+Definir la forma de construir la página, el stack y los motivos de la elección.
 
-## 2. Objetivo
+## Organización y publicación
 
-Definir la solución técnica, sus límites y las decisiones de construcción.
+Estructura del frontend, recursos, build y alojamiento previstos.
 
-## 3. Alcance
+## Integraciones y límites
 
-Definir qué se incluye y qué queda fuera de esta etapa.
+Describir servicios externos, datos, backend y riesgos solo si aplican; señalar expresamente lo que no se necesita.
 
-## 4. Documentos de entrada
+## Decisiones y dudas
 
-Referenciar documentos madre aprobados y materiales utilizados, con versión o fecha.
+Registrar alternativas relevantes, restricciones y preguntas que bloquean la implementación.
 
-## 5. Conocimiento consolidado
+## Fuentes y cambios
 
-### Componentes y límites del sistema
-
-Pendiente de definir con el proyecto.
-
-### Stack y alternativas consideradas
-
-Pendiente de definir con el proyecto.
-
-### Datos e integraciones
-
-Pendiente de definir con el proyecto.
-
-### Seguridad y privacidad
-
-Pendiente de definir con el proyecto.
-
-### Infraestructura y operación
-
-Pendiente de definir con el proyecto.
-
-### Decisiones arquitectónicas y justificación
-
-Pendiente de definir con el proyecto.
-
-## 6. Decisiones
-
-Registrar identificador, decisión, responsable, fundamento y fuente.
-
-## 7. Restricciones
-
-Documentar restricciones reales de negocio, tecnología, presupuesto y plazos.
-
-## 8. Dependencias
-
-Etapas previas: requirements, design. Consultar el grafo vigente en el JSON.
-
-## 9. Riesgos
-
-Registrar probabilidad, impacto, mitigación y responsable cuando se conozcan.
-
-## 10. Criterios de aceptación
-
-- [ ] Componentes y límites del sistema definidos y revisables.
-- [ ] Stack y alternativas consideradas definidos y revisables.
-- [ ] Datos e integraciones definidos y revisables.
-- [ ] Seguridad y privacidad definidos y revisables.
-- [ ] Infraestructura y operación definidos y revisables.
-- [ ] Decisiones arquitectónicas y justificación definidos y revisables.
-
-## 11. Preguntas pendientes
-
-Registrar lo que falta resolver. Indicar expresamente si una pregunta bloquea la etapa.
-
-## 12. Referencias
-
-Enlazar archivos y fuentes utilizadas; distinguir evidencia de hipótesis.
-
-## 13. Registro de cambios
-
-- 0.1.0: plantilla inicial; sin decisiones de producto ni aprobación.
+Enlazar los materiales utilizados y los documentos madre de entrada.
+- 0.1.0: plantilla breve, pendiente de consolidar y revisar.

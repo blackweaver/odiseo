@@ -7,6 +7,6 @@ Leer AGENTS.md y las reglas aplicables. Ejecutar `bash scripts/check-stage.sh <c
 1. Relacionar REQ-xxx y features con casos de prueba observables.
 2. Ejecutar controles en un entorno identificado y registrar resultados reales.
 3. Documentar fallos y controles no realizados.
-4. Consolidar evidencia en stages/06-delivery/docs/test-results/<capa>-evidence.md.
+4. Consolidar evidencia en stages/06-delivery/docs/<capa>-evidence.md (ruta evidenceFile del JSON).
 
 No inventar comandos de proveedores, pruebas ni aprobaciones.

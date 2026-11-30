@@ -18,6 +18,21 @@ class WorkflowTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "proyecto con espacios"
         shutil.copytree(PROJECT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "node_modules"))
+        # Las pruebas no dependen del progreso real del proyecto del usuario.
+        data = self.data()
+        for item in list(data["stages"].values()) + list(data["execution"].values()):
+            item.update(status="pending", approval=None, history=[])
+            if "planApproval" in item:
+                item["planApproval"] = None
+        self.write_data(data)
+        # Un proyecto ya consolidado también debe poder ejecutar esta suite.
+        for stage in data["stages"].values():
+            mother = self.root / stage["directory"] / stage["output"]
+            mother.write_text("---\nversion: 0.1.0\n---\n\n<!-- ODISEO:PENDING -->\n\nFixture sintética.\n")
+        for layer in data["execution"].values():
+            plan = self.root / layer["planFile"]
+            plan.parent.mkdir(parents=True, exist_ok=True)
+            plan.write_text("<!-- ODISEO:PENDING -->\nPlan sintético sin completar.\n")
 
     def run_control(self, command, *args, success=True):
         result = subprocess.run([sys.executable, str(self.root / "scripts/workflow.py"), command, *args],
@@ -104,13 +119,35 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(original, (self.root / "odiseo.settings.json").read_bytes())
 
     def test_auxiliary_contract_changes_are_detected_but_raw_material_is_not_a_contract(self):
+        # Los auxiliares normativos son opcionales y se declaran expresamente.
+        contract = self.root / "stages/05-specification/docs/mi-contrato.md"
+        contract.write_text("Contrato sintético para verificar integridad.\n")
+        data = self.data()
+        data["stages"]["specification"]["contracts"].append(str(contract.relative_to(self.root)))
+        self.write_data(data)
         self.approve_specification()
-        raw = self.root / "stages/01-discovery/docs/client-brief.md"
-        raw.write_text(raw.read_text() + "\nNota adicional.\n")
+        raw = self.root / "stages/01-discovery/docs/mis-notas.md"
+        raw.write_text("Nota adicional, sin formato ni nombre obligatorio.\n")
         self.run_control("check", "specification", "--approved")
-        contract = self.root / "stages/05-specification/docs/openapi.yaml"
-        contract.write_text(contract.read_text() + "\nx-change: true\n")
+        contract.write_text(contract.read_text() + "\nCambio de contrato aprobado.\n")
         self.run_control("check", "frontend", "--execution", success=False)
+
+    def test_free_materials_and_only_mother_document_allow_next_stage(self):
+        docs = self.root / "stages/01-discovery/docs"
+        (docs / "mi-idea.md").write_text("Descripción libre del proyecto.\n")
+        (docs / "mis-referencias.md").write_text("Referencias sin plantilla fija.\n")
+        (docs / "logo.png").write_bytes(b"synthetic-image-fixture")
+        self.approve_stage("discovery")
+        self.run_control("check", "requirements")
+        data = self.data()
+        self.assertEqual(data["stages"]["discovery"]["contracts"], [])
+        self.assertEqual(len(data["stages"]["discovery"]["approval"]["documentHashes"]), 1)
+        self.approve_specification_remaining()
+        self.run_control("check", "frontend", "--execution")
+
+    def approve_specification_remaining(self):
+        for name in ("requirements", "design", "architecture", "specification"):
+            self.approve_stage(name)
 
     def test_rejection_requires_reason_and_can_be_corrected(self):
         self.run_control("state", "discovery", "in_progress")
@@ -149,7 +186,10 @@ class WorkflowTests(unittest.TestCase):
         self.run_control("state", "frontend", "testing", "--execution", success=False)
         self.run_control("validate", success=False)
 
-    def test_delivery_needs_both_layers_and_detects_code_and_evidence_changes(self):
+    def test_delivery_uses_configured_layers_and_detects_code_and_evidence_changes(self):
+        data = self.data()
+        data["stages"]["delivery"]["requiresExecution"] = ["frontend", "backend"]
+        self.write_data(data)
         self.approve_specification()
         self.run_control("check", "delivery", success=False)
         self.approve_execution("frontend")
@@ -170,6 +210,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(data["execution"]["frontend"]["status"], "outdated")
         self.assertEqual(data["stages"]["delivery"]["status"], "outdated")
         self.assertEqual(data["execution"]["backend"]["status"], "approved")
+        self.run_control("validate")
+
+    def test_static_page_delivery_requires_frontend_without_backend_approval(self):
+        data = self.data()
+        self.assertEqual(data["stages"]["delivery"]["requiresExecution"], ["frontend"])
+        self.assertEqual(data["stages"]["specification"]["contracts"], [])
+        self.approve_specification()
+        self.run_control("check", "delivery", success=False)
+        self.approve_execution("frontend")
+        self.run_control("check", "delivery")
+        self.approve_stage("delivery")
+        self.assertEqual(self.data()["execution"]["backend"]["status"], "pending")
+        self.assertEqual(self.data()["execution"]["frontend"]["evidenceFile"],
+                         "stages/06-delivery/docs/frontend-evidence.md")
         self.run_control("validate")
 
     def test_graph_cycles_and_paths_outside_project_are_rejected(self):

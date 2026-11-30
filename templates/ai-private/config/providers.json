@@ -6,7 +6,8 @@
     "review": null,
     "debug": null,
     "refactor": null,
-    "testing": null
+    "testing": null,
+    "consultation": null
   },
   "fallbacks": {},
   "adapters": {}
