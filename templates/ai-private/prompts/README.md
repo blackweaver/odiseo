@@ -1,3 +1,3 @@
 # .ai-private/prompts
 
-Instrucciones técnicas consumibles por el Bash/ai-cli.
+Technical instructions consumed by Bash/ai-cli.

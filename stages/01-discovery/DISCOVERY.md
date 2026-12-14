@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: discovery
+status: approved
 version: 0.3.0
 workflow_version: 1.0.0
 ---
@@ -62,40 +63,37 @@ La revisión de este discovery debe confirmar que alcance, público, necesidad y
 
 ## Actores y responsabilidades
 
-- **Responsable de Odiseo:** define el posicionamiento, valida las afirmaciones y decide la aceptación del documento. No se ha designado formalmente una identidad ni un responsable de atender consultas.
+- **Responsable de Odiseo:** Ricardo Castillo, al pie de esta página dirá by Ricardo Castillo y un enlace a www.ricardocastillo.com. El será el responsable quien define el posicionamiento, valida las afirmaciones y decide la aceptación del documento. Esto en principio, a futuro puede ser un sistema vendido a una empresa.
 - **Empresario visitante:** evalúa la utilidad de Odiseo para su cartera de proyectos; es el público principal de la comunicación y de las pruebas de comprensión.
 - **Profesional revisor dentro del método:** audita el trabajo antes de avanzar, según el brief. La página debe explicar ese papel; su identidad y operativa pertenecen al servicio o sistema presentado.
 - **Clientes del empresario:** reciben sus presupuestos y compromisos de tiempos; son beneficiarios indirectos potenciales, sin intervención funcional prevista en la página.
 - **IA asistente:** ayuda a organizar y producir contexto. La aceptación metodológica del trabajo corresponde a una persona.
 
-Una misma persona podría cubrir varios roles; no se asume que exista un equipo ni una estructura organizativa específica.
+Una misma persona podría cubrir varios roles; no se asume que exista un equipo ni una estructura organizativa específica. Está pensado para que un profesional FullStack empiece en el discovery y termine en el delivery.
 
-## Hipótesis, riesgos y preguntas pendientes
-
-Hipótesis por validar:
+## Hipótesis (revisadas y validadas)
 
 - El público objetivo relaciona la claridad del proyecto y el control de cambios con la calidad de sus presupuestos y tiempos.
 - El contexto persistente y la revisión por etapas ayudan a reducir omisiones o retrabajo que afectan las estimaciones.
 - La revisión humana aporta valor suficiente para justificar su esfuerzo y duración.
-- La página permite comprender la propuesta sin confundirla con una calculadora de presupuestos o una promesa de desarrollo automático.
-- Una conversación sobre un proyecto concreto es un siguiente paso comercial apropiado para este público.
-
-Riesgos principales: prometer mejoras económicas o de velocidad sin evidencia; interpretar «mejores tiempos» únicamente como trabajar más rápido; explicar herramientas y pasos sin conectarlos con el problema del empresario; y generar interés sin un canal o responsable de respuesta. También debe validarse que la revisión humana no agregue una demora que anule el beneficio esperado.
+- La página no tiene una calculadora de presupuestos, esto es labor de las empresas que contratan el servicio de orquestación y al profesinal, en este caso Ricardo Castillo.
+- Una reunión con los potenciales clientes de Odiseo es el siguiente paso una vez esté concluida esta One Page.
 
 Preguntas pendientes para revisión y concreción posterior:
 
 1. ¿Qué dimensión se prioriza: preparar propuestas más rápido, estimar mejor, reducir tiempos de ejecución o combinar esas mejoras?
+La promesa es calidad, eficiencia y mejora de tiempos.
 2. ¿Se adopta la invitación a conversar sobre un proyecto? En ese caso, ¿por qué canal y quién responde?
+Las propuestas serán conversadas por WhatsApp, luego un mail formal y posteriormente para mostrar el orquesdtador under the hood.
 3. ¿Cómo se ofrece Odiseo actualmente y qué evidencia verificable puede mostrarse?
+Todavía no se ofrece, no verá luz hasta que la One Page de este primer piloto usando el orquestador, esté terminada y revisada.
 4. ¿Qué metas, muestra y período se usarán para validar comprensión e interés?
-
-Estas preguntas no impiden revisar el enfoque de la página. El canal y su destino real deben resolverse antes de especificar una acción externa; las afirmaciones de resultados requieren evidencia antes de publicarse.
+La meta es que se contrate el servicio de orquestación con una seña del 20% antes de empezar.
 
 ## Fuentes y registro de cambios
 
 - [odiseo.md](docs/odiseo.md): fuente del concepto, secuencia de pasos, acumulación de contexto y auditoría humana.
-- [logo-spanish.png](docs/logo-spanish.png): identidad Odiseo con el lema «Los pasos del proceso».
-- [logo-english.png](docs/logo-english.png): variante con el lema «The steps of the process»; no implica una decisión de traducción del producto.
+- [odiseo-final.png](docs/odiseo-final.png): identidad Odiseo con el lema «On board the journey».
 - [paleta-de-colores.jpeg](docs/paleta-de-colores.jpeg): referencia visual con los colores `#1D2C40`, `#364959`, `#7CA2A6`, `#F2EDDF` y `#D9B4A7`.
 - [README.md](../../README.md): contexto interno del alcance como página estática y del proceso metodológico; no constituye evidencia de mercado.
 - **Aclaración directa del usuario, conversación del 2026-11-27:** «una página para presentar Odiseo y está dirigido a empresarios con cartera de clientes que desarrollan aplicaciones y hoy necesitan presentar mejores presupuestos y mejores tiempos». Fuente de la decisión de alcance, el segmento y la necesidad de negocio; no constituye validación con clientes.

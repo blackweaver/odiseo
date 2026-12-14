@@ -26,9 +26,9 @@ class WorkflowTests(unittest.TestCase):
                 item["planApproval"] = None
         self.write_data(data)
         # Un proyecto ya consolidado también debe poder ejecutar esta suite.
-        for stage in data["stages"].values():
+        for name, stage in data["stages"].items():
             mother = self.root / stage["directory"] / stage["output"]
-            mother.write_text("---\nversion: 0.1.0\n---\n\n<!-- ODISEO:PENDING -->\n\nFixture sintética.\n")
+            mother.write_text("---\nstage: " + name + "\nstatus: pending\nversion: 0.1.0\n---\n\n<!-- ODISEO:PENDING -->\n\nFixture sintética.\n")
         for layer in data["execution"].values():
             plan = self.root / layer["planFile"]
             plan.parent.mkdir(parents=True, exist_ok=True)
@@ -61,6 +61,37 @@ class WorkflowTests(unittest.TestCase):
         self.complete_stage(name)
         self.run_control("state", name, "in_review")
         self.run_control("approve", name, "--by", "Profesional de prueba")
+
+    def assert_status_header(self, name):
+        stage = self.data()["stages"][name]
+        text = (self.root / stage["directory"] / stage["output"]).read_text()
+        self.assertIn("stage: " + name + "\nstatus: " + stage["status"] + "\n", text)
+        self.assertEqual(text.count("\nstatus:"), 1)
+
+    def test_status_header_tracks_transitions_without_changing_body(self):
+        path = self.root / "stages/01-discovery/DISCOVERY.md"
+        body = path.read_text().split("\n---\n", 1)[1]
+        for status in ("in_progress", "failed", "in_progress", "in_review"):
+            self.run_control("state", "discovery", status)
+            self.assert_status_header("discovery")
+            self.assertEqual(path.read_text().split("\n---\n", 1)[1], body)
+        before = path.read_bytes()
+        self.run_control("approve", "discovery", "--by", "Prueba", success=False)
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_status_header_mismatch_fails_checks_without_writing(self):
+        path = self.root / "stages/01-discovery/DISCOVERY.md"
+        for header in ("status: approved", "", "status: pending\nstatus: pending"):
+            text = path.read_text()
+            path.write_text(text.replace("status: pending", header, 1))
+            before = path.read_bytes()
+            settings = (self.root / "odiseo.settings.json").read_bytes()
+            result = self.run_control("validate", success=False)
+            self.assertIn("desincronizado", result.stderr)
+            self.run_control("check", "discovery", success=False)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual((self.root / "odiseo.settings.json").read_bytes(), settings)
+            path.write_text(text)
 
     def approve_specification(self):
         for name in ("discovery", "requirements", "design", "architecture", "specification"):
@@ -99,6 +130,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_approval_records_exact_hash_and_unlocks_next_stage(self):
         self.approve_stage("discovery")
+        self.assert_status_header("discovery")
         stage = self.data()["stages"]["discovery"]
         path = self.root / stage["directory"] / stage["output"]
         expected = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
@@ -155,6 +187,7 @@ class WorkflowTests(unittest.TestCase):
         self.run_control("reject", "discovery", "--by", "Prueba", success=False)
         self.run_control("reject", "discovery", "--by", "Prueba", "--reason", "Corregir alcance")
         self.assertEqual(self.data()["stages"]["discovery"]["status"], "rejected")
+        self.assert_status_header("discovery")
         self.run_control("state", "discovery", "in_progress")
 
     def test_invalidation_propagates_to_started_work_and_preserves_pending(self):
@@ -163,12 +196,14 @@ class WorkflowTests(unittest.TestCase):
         self.run_control("invalidate", "discovery", "--reason", "Cambio de alcance")
         data = self.data()
         for name in ("discovery", "requirements", "design", "architecture", "specification"):
+            self.assert_status_header(name)
             self.assertEqual(data["stages"][name]["status"], "outdated")
             self.assertIsNone(data["stages"][name]["approval"])
             self.assertIn("previousApproval", data["stages"][name]["history"][-1])
         self.assertEqual(data["execution"]["frontend"]["status"], "outdated")
         self.assertEqual(data["execution"]["backend"]["status"], "pending")
         self.assertEqual(data["stages"]["delivery"]["status"], "pending")
+        self.assert_status_header("delivery")
         self.run_control("validate")
         self.run_control("state", "requirements", "in_progress", success=False)
         self.run_control("state", "discovery", "in_progress")
@@ -206,6 +241,7 @@ class WorkflowTests(unittest.TestCase):
         evidence.write_text(evidence.read_text() + "\nCambio de evidencia.\n")
         self.run_control("check", "delivery", "--approved", success=False)
         self.run_control("invalidate", "frontend", "--execution", "--reason", "Revisar resultado")
+        self.assert_status_header("delivery")
         data = self.data()
         self.assertEqual(data["execution"]["frontend"]["status"], "outdated")
         self.assertEqual(data["stages"]["delivery"]["status"], "outdated")

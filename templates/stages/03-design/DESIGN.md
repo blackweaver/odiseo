@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: design
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Estructura y recorrido
+## Structure and user journey
 
-Secciones de la página, orden de lectura, navegación y acción principal.
+Page sections, reading order, navigation, and primary action.
 
-## Identidad y recursos
+## Identity and assets
 
-Logo, background, colores, tipografía y referencias visuales disponibles en docs/.
+Logo, background, colors, typography, and visual references available in docs/.
 
-## Comportamiento y accesibilidad
+## Behavior and accessibility
 
-Adaptación a pantallas, interacciones, estados y uso por teclado según los requisitos.
+Adaptation to screen sizes, interactions, states, and keyboard use according to the requirements.
 
-## Decisiones y dudas
+## Decisions and open questions
 
-Enlazar bocetos o imágenes si existen y aclarar qué queda por resolver.
+Link sketches or images if available and clarify what remains unresolved.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

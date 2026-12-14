@@ -77,6 +77,27 @@ def stage_files(stage):
     return [project_path(stage["directory"]) / stage["output"]] + [project_path(p) for p in stage.get("contracts", [])]
 
 
+def status_document(stage, status=None):
+    """Proyectar el estado del JSON debajo de stage, solo en el frontmatter."""
+    path = stage_files(stage)[0]
+    text = path.read_text(encoding="utf-8")
+    header = re.match(r"\A---\n(.*?)\n---(?=\n|\Z)", text, re.DOTALL)
+    require(header is not None, "Falta el encabezado del documento madre: " + str(path.relative_to(ROOT)))
+    lines = header.group(1).splitlines()
+    require(sum(line.startswith("stage:") for line in lines) == 1,
+            "El encabezado necesita un único stage: " + str(path.relative_to(ROOT)))
+    lines = [line for line in lines if not line.startswith("status:")]
+    index = next(i for i, line in enumerate(lines) if line.startswith("stage:"))
+    lines.insert(index + 1, "status: " + (stage["status"] if status is None else status))
+    return "---\n" + "\n".join(lines) + "\n---" + text[header.end():]
+
+
+def check_status_header(stage):
+    path = stage_files(stage)[0]
+    require(path.read_text(encoding="utf-8") == status_document(stage),
+            "status del encabezado desincronizado con el JSON: " + str(path.relative_to(ROOT)))
+
+
 def complete_files(paths):
     for path in paths:
         digest(path)
@@ -151,6 +172,7 @@ def check_dependencies(data, item):
 
 def check_stage(data, name, approved=False):
     stage = named(data, "stages", name)
+    check_status_header(stage)
     if approved:
         require(stage["status"] == "approved", name + " no está aprobada (" + stage["status"] + ").")
     check_dependencies(data, stage)
@@ -232,6 +254,7 @@ def perform(data, args):
     command = args.command
     if command == "validate":
         for name, stage in data["stages"].items():
+            check_status_header(stage)
             if stage["status"] != "pending" and stage["status"] != "outdated":
                 check_stage(data, name)
         for name, layer in data["execution"].items():
@@ -269,6 +292,9 @@ def perform(data, args):
             version = re.search(r"^version:\s*([^\n]+)", mother, re.MULTILINE)
             require(version is not None, "Falta version en el documento madre.")
             hashes = files_snapshot(paths)
+            # La aprobación protege los bytes finales, incluido status: approved.
+            hashes[paths[0].relative_to(ROOT).as_posix()] = "sha256:" + hashlib.sha256(
+                status_document(item, "approved").encode("utf-8")).hexdigest()
             approval.update(documentVersion=version.group(1).strip().strip('\"\''),
                             documentHash=hashes[paths[0].relative_to(ROOT).as_posix()], documentHashes=hashes,
                             dependencyHashes=dependency_hashes(data, item),
@@ -306,6 +332,15 @@ def settings_lock():
 
 
 def save(data):
+    updates = []
+    for name, stage in data["stages"].items():
+        path = stage_files(stage)[0]
+        content = status_document(stage).encode("utf-8")
+        if stage["status"] == "approved":
+            require(stage["approval"]["documentHash"] == "sha256:" + hashlib.sha256(content).hexdigest(),
+                    "Cambió un documento aprobado de " + name + "; invalidar la etapa.")
+        if path.read_bytes() != content:
+            updates.append((path, content))
     fd, temporary = tempfile.mkstemp(prefix=".odiseo-", suffix=".tmp", dir=ROOT)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -313,6 +348,8 @@ def save(data):
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
+        for path, content in updates:
+            path.write_bytes(content)
         os.replace(temporary, SETTINGS)
     finally:
         if os.path.exists(temporary):

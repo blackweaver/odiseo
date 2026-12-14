@@ -1,12 +1,12 @@
 # REVIEW
 
-Revisar la implementación contra el plan, contratos y criterios.
+Review the implementation against the plan, contracts, and criteria.
 
-Leer AGENTS.md y las reglas aplicables. Ejecutar `bash scripts/check-stage.sh <capa> --execution` antes de trabajar. Aplicar estados y aprobaciones del README.
+Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
 
-1. Inspeccionar cambios y evidencia de pruebas; distinguir defectos de preferencias.
-2. Registrar severidad, archivo, requisito afectado y condición que reproduce el problema.
-3. Guardar hallazgos en .ai-private/reviews/ y llevar evidencia final a Delivery.
-4. Solicitar cambios o revisión humana; no aprobar automáticamente.
+1. Inspect changes and test evidence; distinguish defects from preferences.
+2. Record severity, file, affected requirement, and the condition that reproduces the problem.
+3. Save findings in .ai-private/reviews/ and move final evidence to Delivery.
+4. Request changes or human review; do not approve automatically.
 
-No inventar comandos de proveedores, pruebas ni aprobaciones.
+Do not invent provider commands, tests, or approvals.

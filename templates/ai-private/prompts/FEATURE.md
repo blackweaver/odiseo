@@ -1,12 +1,12 @@
 # FEATURE
 
-Implementar una feature del plan aprobado.
+Implement a feature from the approved plan.
 
-Leer AGENTS.md y las reglas aplicables. Ejecutar `bash scripts/check-stage.sh <capa> --execution` antes de trabajar. Aplicar estados y aprobaciones del README.
+Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
 
-1. Comprobar integridad de especificación y plan, y estado implementing de la capa.
-2. Implementar el alcance previsto con trazabilidad a REQ-xxx y criterios de aceptación.
-3. Ejecutar controles relevantes y registrar resultados reales.
-4. Si hace falta cambiar un contrato, detener el trabajo dependiente e invalidar el flujo correspondiente.
+1. Check the integrity of the specification and plan, and verify that the layer is in the implementing state.
+2. Implement the planned scope with traceability to REQ-xxx and acceptance criteria.
+3. Run relevant checks and record actual results.
+4. If a contract needs to change, stop dependent work and invalidate the corresponding workflow.
 
-No inventar comandos de proveedores, pruebas ni aprobaciones.
+Do not invent provider commands, tests, or approvals.

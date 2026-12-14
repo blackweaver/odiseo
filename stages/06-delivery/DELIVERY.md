@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: delivery
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---

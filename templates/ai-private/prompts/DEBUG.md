@@ -1,12 +1,12 @@
 # DEBUG
 
-Diagnosticar y corregir un defecto reproducible.
+Diagnose and fix a reproducible defect.
 
-Leer AGENTS.md y las reglas aplicables. Ejecutar `bash scripts/check-stage.sh <capa> --execution` antes de trabajar. Aplicar estados y aprobaciones del README.
+Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
 
-1. Documentar el caso, resultado esperado, resultado observado y requisito afectado.
-2. Identificar la causa y hacer una corrección acotada.
-3. Verificar la reproducción y los comportamientos vecinos relevantes.
-4. Registrar evidencia del antes y después sin secretos.
+1. Document the case, expected result, observed result, and affected requirement.
+2. Identify the cause and make a focused correction.
+3. Verify the reproduction case and relevant related behavior.
+4. Record before-and-after evidence without secrets.
 
-No inventar comandos de proveedores, pruebas ni aprobaciones.
+Do not invent provider commands, tests, or approvals.

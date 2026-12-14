@@ -1,3 +1,3 @@
 # .ai-private/planning/frontend
 
-Planes frontend; PLAN.md es el plan global cuya aprobación controla la ejecución.
+Frontend plans; PLAN.md is the overall plan whose approval controls execution.

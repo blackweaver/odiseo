@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: architecture
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Solución técnica
+## Technical solution
 
-Definir la forma de construir la página, el stack y los motivos de la elección.
+Define how to build the page, the stack, and the reasons for choosing it.
 
-## Organización y publicación
+## Organization and deployment
 
-Estructura del frontend, recursos, build y alojamiento previstos.
+Planned frontend structure, assets, build, and hosting.
 
-## Integraciones y límites
+## Integrations and limits
 
-Describir servicios externos, datos, backend y riesgos solo si aplican; señalar expresamente lo que no se necesita.
+Describe external services, data, backend, and risks only where applicable; explicitly state what is not needed.
 
-## Decisiones y dudas
+## Decisions and open questions
 
-Registrar alternativas relevantes, restricciones y preguntas que bloquean la implementación.
+Record relevant alternatives, constraints, and questions that block implementation.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

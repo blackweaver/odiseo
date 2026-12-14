@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: delivery
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Resultado entregado
+## Delivered result
 
-Versión, alcance implementado y requisitos pendientes.
+Version, implemented scope, and outstanding requirements.
 
-## Evidencias
+## Evidence
 
-Enlazar los archivos reales de docs/ y resumir comandos, entorno, revisión y resultados de pruebas.
+Link the actual files in docs/ and summarize commands, environment, review, and test results.
 
-## Publicación y mantenimiento
+## Deployment and maintenance
 
-Registrar cómo publicar, verificar y mantener el resultado; incluir reversión cuando corresponda.
+Record how to deploy, verify, and maintain the result; include rollback where applicable.
 
-## Limitaciones y aceptación
+## Limitations and acceptance
 
-Declarar problemas conocidos y condiciones para aceptar la entrega.
+State known issues and conditions for accepting the delivery.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

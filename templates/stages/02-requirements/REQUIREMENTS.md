@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: requirements
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Alcance y prioridades
+## Scope and priorities
 
-Qué debe cumplir la primera versión y qué queda para después.
+What the first version must satisfy and what comes later.
 
-## Requisitos verificables
+## Verifiable requirements
 
-Asignar REQ-001, REQ-002, etc. a funciones o condiciones observables; incluir calidad y accesibilidad cuando correspondan.
+Assign REQ-001, REQ-002, etc. to observable functions or conditions; include quality and accessibility where applicable.
 
-## Criterios de aceptación
+## Acceptance criteria
 
-Explicar cómo se comprobará cada requisito. Las reglas de negocio se incluyen aquí si existen.
+Explain how each requirement will be verified. Include business rules here if any exist.
 
-## Decisiones y dudas
+## Decisions and open questions
 
-Registrar restricciones, decisiones y preguntas que realmente afecten la siguiente etapa.
+Record constraints, decisions, and questions that actually affect the next stage.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

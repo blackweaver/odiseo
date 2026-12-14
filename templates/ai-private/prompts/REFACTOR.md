@@ -1,12 +1,12 @@
 # REFACTOR
 
-Mejorar estructura manteniendo el comportamiento aprobado.
+Improve structure while preserving approved behavior.
 
-Leer AGENTS.md y las reglas aplicables. Ejecutar `bash scripts/check-stage.sh <capa> --execution` antes de trabajar. Aplicar estados y aprobaciones del README.
+Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
 
-1. Relacionar el cambio con un objetivo concreto y un plan aprobado.
-2. Identificar invariantes y pruebas que demuestran preservación del comportamiento.
-3. Cambiar de forma acotada y ejecutar verificaciones proporcionales.
-4. No introducir cambios funcionales no especificados ni ampliar el alcance.
+1. Link the change to a specific goal and an approved plan.
+2. Identify invariants and tests that demonstrate preserved behavior.
+3. Make focused changes and run proportionate checks.
+4. Do not introduce unspecified functional changes or expand the scope.
 
-No inventar comandos de proveedores, pruebas ni aprobaciones.
+Do not invent provider commands, tests, or approvals.

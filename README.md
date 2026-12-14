@@ -45,7 +45,7 @@ Los archivos `.gitkeep` están vacíos: mantienen las carpetas docs/ en Git y no
 - `SPECIFICATION.md`: instrucciones implementables para frontend, aceptación e integraciones si aplican. Backend, API y datos se describen aquí solamente cuando hagan falta.
 - `DELIVERY.md`: resultado, evidencia real, publicación y limitaciones.
 
-Cada madre conserva metadatos de proyecto, etapa y versión. El estado se guarda únicamente en `odiseo.settings.json`. El marcador `<!-- ODISEO:PENDING -->` impide aprobar una plantilla sin consolidar; retirarlo después de completar su contenido.
+Cada madre conserva metadatos de proyecto, etapa y versión, con `status:` debajo de `stage:`. `odiseo.settings.json` es la fuente de verdad del estado: los scripts sincronizan el encabezado al cambiarlo y los checks detectan discrepancias. Para cambiar estados, usar los scripts. La aprobación incluye el encabezado final con `status: approved` en sus hashes. Las plantillas comienzan con `status: pending`. El marcador `<!-- ODISEO:PENDING -->` impide aprobar una plantilla sin consolidar; retirarlo después de completar su contenido.
 
 ## Ejemplo para comenzar
 
@@ -63,6 +63,92 @@ Poné tus materiales en `stages/01-discovery/docs/` y pedí: «Aplicá la skill 
 ```
 
 Discovery → Requirements → Design → Architecture → Specification es el recorrido antes del planning técnico. Delivery va después de la implementación.
+
+## Cuándo crear el diseño en Figma
+
+Para esta onepage, conviene crear la propuesta visual **durante Design y antes de aprobar esa etapa**. El recorrido recomendado es:
+
+1. Tener Requirements aprobado y consolidar un primer `stages/03-design/DESIGN.md` con estructura, contenido, identidad, recursos y acción principal.
+2. Usar ese documento como brief para crear el diseño en Figma. Agregar las referencias visuales que ayuden a explicar la dirección buscada.
+3. Revisar la propuesta de escritorio y móvil, pedir ajustes y registrar las decisiones finales y el enlace de Figma en `DESIGN.md`.
+4. Dejar Design en `in_review` para la revisión humana. Aprobar la etapa cuando el documento y la propuesta visual sean coherentes; después continuar con Architecture y Specification.
+
+Figma es un apoyo para este proyecto, no un archivo adicional obligatorio para todos los proyectos de Odiseo. `DESIGN.md` sigue siendo el documento madre: debe explicar las decisiones necesarias aunque quien lo lea no abra Figma. Si Design ya estuviera aprobado y necesitara cambios, primero invalidá la etapa siguiendo los controles del proyecto.
+
+### Cómo preparar las referencias
+
+Podés usar enlaces de Behance, One Page Love u otras fuentes. Acompañá cada enlace con **qué te interesa y para qué**: por ejemplo, la jerarquía tipográfica del encabezado, el espacio entre secciones o la ubicación de la acción principal. Las referencias orientan la propuesta; la identidad de Odiseo y los requisitos del proyecto guían las decisiones. Usá recursos propios o con permiso de uso.
+
+Podés dejar esos enlaces y comentarios directamente en `DESIGN.md`. Si tenés imágenes o notas adicionales, usá el `docs/` de la etapa con los nombres que prefieras; no hace falta crear otro documento.
+
+### Prompt de ejemplo, paso a paso
+
+Reemplazá los campos entre corchetes y eliminá las referencias que no uses. Podés pedirlo desde un agente con acceso al proyecto y a Figma. Si lo pegás directamente en una herramienta de Figma, adjuntá o pegá el brief, los requisitos y los recursos necesarios: las rutas locales por sí solas no le dan acceso a esos archivos.
+
+```text
+Creá una propuesta visual editable en Figma Design para la onepage de Odiseo.
+
+Destino: [ENLACE DEL ARCHIVO DE FIGMA, O INDICAR CREAR UNO NUEVO].
+
+1. LEER EL BRIEF
+   - Usá stages/03-design/DESIGN.md como brief principal.
+   - Consultá los requisitos aprobados de stages/02-requirements/REQUIREMENTS.md.
+   - Identificá objetivo, público, contenido, secciones y acción principal.
+   - Si falta una decisión indispensable, preguntame antes de resolverla.
+     No inventes requisitos, testimonios ni resultados del producto.
+
+2. REVISAR LA IDENTIDAD Y LOS RECURSOS
+   - Usá el logo, background, paleta y tipografías referenciados en el brief.
+   - Respetá las decisiones de marca ya documentadas.
+   - Si un recurso o una fuente no está disponible, indicámelo antes de sustituirlo.
+
+3. ANALIZAR LAS REFERENCIAS VISUALES
+   Referencia A — Behance:
+   - Enlace: [URL DEL DISEÑO].
+   - Me interesa: [EJ.: JERARQUÍA TIPOGRÁFICA Y COMPOSICIÓN DEL ENCABEZADO].
+   - Aplicarlo en: [SECCIÓN O ELEMENTO DE ODISEO].
+
+   Referencia B — One Page Love:
+   - Enlace: [URL DEL DISEÑO].
+   - Me interesa: [EJ.: RITMO ENTRE SECCIONES Y VISIBILIDAD DEL BOTÓN PRINCIPAL].
+   - Aplicarlo en: [SECCIÓN O ELEMENTO DE ODISEO].
+
+   Referencia C — opcional:
+   - Enlace: [URL].
+   - Me interesa: [ASPECTO CONCRETO].
+   - Aplicarlo en: [SECCIÓN O ELEMENTO DE ODISEO].
+
+   - Adaptá esas ideas a la identidad y al contenido de Odiseo.
+   - No copies páginas completas ni incorpores recursos ajenos sin permiso.
+   - Si no podés consultar un enlace, avisame; no supongas su contenido.
+
+4. ORGANIZAR LA PÁGINA
+   - Seguí las secciones y el orden definidos en el brief.
+   - Cuidá la jerarquía de lectura y la visibilidad de la acción principal.
+   - Si proponés cambiar la estructura, explicá el motivo y pedime validación.
+
+5. CONSTRUIR EL DISEÑO EDITABLE
+   - Prepará versiones de escritorio y móvil, con sus dimensiones indicadas.
+   - Usá capas con nombres claros, texto editable y auto layout.
+   - Creá componentes reutilizables para los elementos que se repitan.
+   - Organizá los estilos de color y tipografía de forma consistente.
+   - Explicá cómo se adapta la composición entre ambas versiones.
+
+6. DEFINIR INTERACCIONES Y REVISAR
+   - Mostrá los estados relevantes de botones y navegación.
+   - Conectá las interacciones principales en un prototipo, cuando aplique.
+   - Revisá legibilidad, contraste, espaciado y orden de lectura.
+   - Documentá el comportamiento de teclado y foco previsto donde corresponda.
+   - Comprobá que el diseño cubra los requisitos y use los recursos acordados.
+
+7. PRESENTAR PARA REVISIÓN
+   - Entregá el enlace al archivo con el diseño y el prototipo, si corresponde.
+   - Resumí las decisiones visuales y qué tomaste de cada referencia.
+   - Señalá dudas pendientes y lo que deba verificarse al implementar.
+   - El resultado queda sujeto a mi revisión; no apruebes la etapa automáticamente.
+```
+
+Después de revisar Figma, pedile a la skill design que incorpore el enlace y las decisiones aceptadas en `DESIGN.md`, actualice su versión y deje la etapa en revisión. Podés guardar capturas en `stages/03-design/docs/` si te resultan útiles. La aprobación se realiza con los controles habituales de Odiseo; el enlace de Figma por sí solo no cambia el estado.
 
 ## Comenzar otro proyecto
 

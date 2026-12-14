@@ -108,7 +108,7 @@ class RuntimeTests(unittest.TestCase):
         for name in ['discovery','requirements','design','architecture','specification']:
             item=self.data()['stages'][name]
             mother=self.root/item['directory']/item['output']
-            mother.write_text('---\nversion: 0.1.0\n---\n\n# '+name+'\n\nCONTRACT_'+name.upper()+' REQ-001\n')
+            mother.write_text('---\nstage: '+name+'\nstatus: pending\nversion: 0.1.0\n---\n\n# '+name+'\n\nCONTRACT_'+name.upper()+' REQ-001\n')
             self.control('state',name,'in_progress')
             self.control('state',name,'in_review')
             self.control('approve',name,'--by','Responsable de prueba')

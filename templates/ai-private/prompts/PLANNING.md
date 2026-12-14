@@ -1,16 +1,16 @@
 # PLANNING
 
-Preparar un plan trazable y revisable antes de implementar, conservando su presentación navegable en HTML.
+Prepare a traceable, reviewable plan before implementation, preserving its navigable HTML presentation.
 
-Leer AGENTS.md y los documentos aprobados y reglas incluidos en el contexto. Usar las rutas concretas del JSON de ejecución: plan es el documento Markdown y html es el navegable cuando esté habilitado.
+Read AGENTS.md and the approved documents and rules included in the context. Use the specific paths from the execution JSON: plan is the Markdown document and html is the navigable presentation when enabled.
 
-1. Crear el plan de implementación a partir del pedido del usuario y de Specification, respetando las convenciones del proyecto.
-2. Incluir una visión de arquitectura, los archivos que se crearán o modificarán, riesgos y mitigaciones, orden de implementación y estrategia de pruebas.
-3. Desglosar features por REQ-xxx, con dependencias y criterios de aceptación verificables.
-4. Dividir el trabajo en PRs pequeñas con features probadas, aplicando la convención de tamaño de PR del proyecto si está definida.
-5. Guardar el plan global en la ruta plan indicada por el runtime; por defecto .ai-private/planning/<capa>/PLAN.md. No modificar código de aplicación.
-6. Si html tiene una ruta, generar también un navegable profesional y autocontenido HTML/CSS/JS que represente ese mismo plan. Mantener el objetivo del prompt original: interfaz moderna, layout claro, colores, filtros y gráficos cuando aporten información sustentada. Incluir navegación entre secciones, fases/features, archivos, riesgos y pruebas; sin depender de recursos externos ni inventar métricas.
-7. PLAN.md es la fuente del plan; el HTML es su presentación para recorrerlo y revisarlo. Ambos deben reflejar la misma versión. Si html es null por una opción explícita, generar solamente el Markdown.
-8. Escribir el informe y el cierre estructurado solicitados. El runtime deja el resultado en plan_review; el profesional debe aprobar el plan para habilitar implementing.
+1. Create the implementation plan from the user's request and Specification, following the project's conventions.
+2. Include an architecture overview, files to create or modify, risks and mitigations, implementation order, and testing strategy.
+3. Break down features by REQ-xxx, with dependencies and verifiable acceptance criteria.
+4. Divide the work into small PRs with tested features, following the project's PR size convention if one is defined.
+5. Save the overall plan at the plan path specified by the runtime; the default is .ai-private/planning/<layer>/PLAN.md. Do not modify application code.
+6. If html contains a path, also generate a professional, self-contained HTML/CSS/JS presentation of the same plan. Preserve the original prompt's goal: a modern interface, clear layout, colors, filters, and charts when they convey supported information. Include navigation between sections, phases/features, files, risks, and tests; do not depend on external resources or invent metrics.
+7. PLAN.md is the source of the plan; the HTML is its presentation for browsing and review. Both must reflect the same version. If html is null because of an explicit option, generate only the Markdown.
+8. Write the requested report and structured closing response. The runtime leaves the result in plan_review; the professional must approve the plan to enable implementing.
 
-No inventar comandos de proveedores, resultados de pruebas ni aprobaciones. No ejecutar features durante planning.
+Do not invent provider commands, test results, or approvals. Do not execute features during planning.

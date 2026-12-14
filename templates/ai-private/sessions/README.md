@@ -1,3 +1,3 @@
 # .ai-private/sessions
 
-Metadatos locales de sesiones e invocaciones.
+Local session and invocation metadata.

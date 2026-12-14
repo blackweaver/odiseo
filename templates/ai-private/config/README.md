@@ -1,3 +1,3 @@
 # .ai-private/config
 
-Configuración de proveedores y selección de contexto; sin credenciales.
+Provider configuration and context selection; no credentials.

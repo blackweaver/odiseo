@@ -1,3 +1,3 @@
 # .ai-private/planning
 
-Planes técnicos por capa y, cuando se necesite, por feature.
+Technical plans by layer and, when needed, by feature.

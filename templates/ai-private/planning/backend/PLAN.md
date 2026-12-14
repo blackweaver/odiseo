@@ -1,29 +1,29 @@
-# Plan de implementación backend
+# Backend implementation plan
 
 <!-- ODISEO:PENDING -->
 
-Plan global de backend para revisión humana antes de implementar.
+Overall backend plan for human review before implementation.
 
-## Especificación y versión de entrada
+## Input specification and version
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.
 
-## Features y REQ-xxx
+## Features and REQ-xxx
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.
 
-## Orden y dependencias
+## Order and dependencies
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.
 
-## Archivos y componentes previstos
+## Planned files and components
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.
 
-## Pruebas y criterios de aceptación
+## Tests and acceptance criteria
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.
 
-## Riesgos y reversión
+## Risks and rollback
 
-Pendiente de completar con información del proyecto.
+To be completed with project information.

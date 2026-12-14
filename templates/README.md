@@ -1,16 +1,16 @@
-# Plantillas iniciales de Odiseo
+# Odiseo starter templates
 
-Estas plantillas conservan la base limpia para reutilizar el método en otro proyecto. Se editan cuando se cambia la plantilla del método; el trabajo de cada proyecto vive en las carpetas de la raíz.
+These templates preserve a clean starting point for reusing the method in another project. Edit them when changing the method's templates; work for each project belongs in the folders at the project root.
 
-- `stages/`: seis documentos madre iniciales, con marcador de pendiente y versión 0.1.0. Cada etapa incluye `docs/` vacío salvo `.gitkeep`.
-- `odiseo.settings.json`: configuración inicial; etapas y ejecuciones en `pending`, aprobaciones y aprobación de planes en `null`, historiales vacíos y contratos auxiliares sin definir.
-- `ai-private/`: configuración, prompts y planes iniciales del espacio local de ejecución.
+- `stages/`: six initial stage documents, with a pending marker and version 0.1.0. Each stage includes a `docs/` folder that is empty except for `.gitkeep`.
+- `odiseo.settings.json`: initial configuration; stages and executions set to `pending`, approvals and plan approvals set to `null`, empty histories, and no additional contracts defined.
+- `ai-private/`: initial configuration, prompts, and plans for the local execution workspace.
 
-Los documentos pertenecen a la estructura simplificada. Discovery recupera su plantilla breve anterior a la consolidación; no copia la versión trabajada del proyecto actual. No se incluyen brief, logos, imágenes, fuentes tipográficas ni otra materia prima del proyecto.
+The documents follow the simplified structure. Discovery preserves its short template from before consolidation; it does not copy the current project's completed version. No briefs, logos, images, fonts, or other project source materials are included.
 
-## Comenzar otro proyecto
+## Start another project
 
-Trabajá sobre una copia destinada al proyecto nuevo. Desde su raíz, el siguiente procedimiento archiva los materiales anteriores en una carpeta hermana antes de restaurar las plantillas. Ejecutarlo sobre el proyecto actual reiniciaría su trabajo metodológico: no hace falta hacerlo para disponer de las plantillas.
+Work in a copy intended for the new project. From its root, the following procedure archives the previous materials in a sibling folder before restoring the templates. Running it on the current project would reset its methodological work; you do not need to run it just to access the templates.
 
 ```bash
 (
@@ -29,12 +29,12 @@ Trabajá sobre una copia destinada al proyecto nuevo. Desde su raíz, el siguien
 )
 ```
 
-El bloque se detiene ante un error. Conservar el respaldo fuera de la carpeta del proyecto nuevo. No copiar `templates/stages` encima de un stages existente: eso mezcla materiales y puede crear una carpeta stages anidada. Restaurar también el JSON evita heredar aprobaciones e historiales del proyecto anterior. Recrear .ai-private evita reutilizar sus planes y sesiones.
+The block stops on error. Keep the backup outside the new project's folder. Do not copy `templates/stages` over an existing stages folder: this mixes materials and may create a nested stages folder. Restoring the JSON as well prevents inheriting approvals and histories from the previous project. Recreating .ai-private prevents reusing its plans and sessions.
 
-Después:
+Next:
 
-1. Cambiar `project.name` en el JSON y `project:` en los seis documentos madre al nombre nuevo.
-2. Revisar alcance, instrucciones y dependencias. La configuración inicial conserva el perfil de esta base: frontend requerido para Delivery y backend opcional. Añadir backend a `stages.delivery.requiresExecution` si el proyecto lo necesita.
-3. Agregar los nuevos materiales a `stages/01-discovery/docs/` y aplicar la skill de Discovery.
+1. Change `project.name` in the JSON and `project:` in the six stage documents to the new name.
+2. Review scope, instructions, and dependencies. The initial configuration keeps this starter project's profile: frontend is required for Delivery and backend is optional. Add backend to `stages.delivery.requiresExecution` if the project needs it.
+3. Add the new materials to `stages/01-discovery/docs/` and apply the Discovery skill.
 
-El procedimiento restaura conocimiento, estados y recursos locales iniciales. El código que pudiera existir en frontend/, backend/ o infrastructure/, las reglas, las skills y el historial Git no se reinician con estas copias; revisarlos al preparar un proyecto diferente.
+The procedure restores the initial knowledge, states, and local resources. These copies do not reset any existing code in frontend/, backend/, or infrastructure/, the rules, skills, or Git history; review them when preparing a different project.

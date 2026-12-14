@@ -1,3 +1,3 @@
 # .ai-private/tmp
 
-Archivos temporales prescindibles de ejecución.
+Disposable temporary execution files.

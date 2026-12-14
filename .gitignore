@@ -19,3 +19,4 @@ test-results/
 !stages/06-delivery/docs/test-results/**
 *.log
 .odiseo-*.tmp
+video-ia-odiseo.mp4

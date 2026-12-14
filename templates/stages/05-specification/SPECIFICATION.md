@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: specification
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Alcance implementable
+## Implementable scope
 
-Relacionar features y secciones con los REQ aprobados y su prioridad.
+Link features and sections to approved REQ identifiers and their priorities.
 
 ## Frontend
 
-Detallar contenido, componentes, comportamiento responsive, interacciones y recursos necesarios.
+Detail content, components, responsive behavior, interactions, and required assets.
 
-## Integraciones, backend y datos — si aplica
+## Integrations, backend, and data — if applicable
 
-Consolidar aquí los contratos que existan. Para una página estática sin backend, dejarlo explícito; no crear contratos vacíos.
+Consolidate any existing contracts here. For a static page without a backend, state this explicitly; do not create empty contracts.
 
-## Aceptación y orden de trabajo
+## Acceptance and work order
 
-Definir pruebas observables, dependencias y un orden suficiente para preparar el planning técnico.
+Define observable tests, dependencies, and a work order sufficient to prepare the technical plan.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

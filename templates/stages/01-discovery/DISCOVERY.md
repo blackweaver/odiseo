@@ -1,6 +1,7 @@
 ---
 project: odiseo-project
 stage: discovery
+status: pending
 version: 0.1.0
 workflow_version: 1.0.0
 ---
@@ -9,23 +10,23 @@ workflow_version: 1.0.0
 
 <!-- ODISEO:PENDING -->
 
-## Objetivo y público
+## Objective and audience
 
-Qué problema resuelve la página, para quién y qué querés conseguir con ella.
+What problem the page solves, for whom, and what you want to achieve with it.
 
-## Propuesta y acción principal
+## Value proposition and primary action
 
-Qué ofrece Odiseo y qué debería hacer el visitante al terminar de leer.
+What Odiseo offers and what the visitor should do after reading.
 
-## Alcance y restricciones
+## Scope and constraints
 
-Qué incluye esta versión, qué queda fuera y qué límites reales tiene.
+What this version includes, what is out of scope, and its actual limits.
 
-## Decisiones, dudas y criterio de éxito
+## Decisions, open questions, and success criteria
 
-Registrar lo acordado, las dudas que bloquean el avance y cómo reconocer un resultado útil.
+Record agreements, questions that block progress, and how to recognize a useful result.
 
-## Fuentes y cambios
+## Sources and changes
 
-Enlazar los materiales utilizados y los documentos madre de entrada.
-- 0.1.0: plantilla breve, pendiente de consolidar y revisar.
+Link the materials used and the input stage documents.
+- 0.1.0: short template, awaiting consolidation and review.

@@ -1,3 +1,3 @@
 # .ai-private/planning/backend
 
-Planes backend; PLAN.md es el plan global cuya aprobación controla la ejecución.
+Backend plans; PLAN.md is the overall plan whose approval controls execution.

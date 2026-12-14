@@ -1,3 +1,3 @@
 # .ai-private/metrics
 
-Mediciones reales de tokens, costos, duración y resultados.
+Actual measurements of tokens, costs, duration, and results.
