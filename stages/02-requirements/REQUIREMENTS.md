@@ -2,7 +2,7 @@
 project: odiseo-project
 stage: requirements
 status: approved
-version: 0.2.0
+version: 0.2.1
 workflow_version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ workflow_version: 1.0.0
 
 La primera versión es una onepage estática de presentación de Odiseo dirigida a empresarios que desarrollan aplicaciones para una cartera de clientes. Debe explicar cómo la orquestación de IA con revisión profesional ayuda a definir alcance, fundamentar presupuestos y planificar tiempos; el visitante debe poder contactar a Ricardo Castillo para conversar sobre un proyecto.
 
-El contrato parte del [Discovery aprobado, versión 0.3.0](../01-discovery/DISCOVERY.md) (F1) y de [Notes.md](docs/Notes.md) (F2). F1 conserva párrafos iniciales con decisiones abiertas y respuestas posteriores que las concretan: se adopta la orientación a calidad, eficiencia y mejora de tiempos, el contacto inicial por WhatsApp y el seguimiento formal por correo. F2 confirma los canales y añade requisitos de presentación. Estas precisiones no demuestran resultados del servicio ni modifican el documento aprobado.
+El contrato parte del documento madre de [Analysis, actualmente versión 0.3.1](../01-analysis/ANALYSIS.md) (F1); su versión 0.3.0 estuvo aprobada antes del renombre y el contenido actualizado ahora requiere revisión. También parte de [Notes.md](docs/Notes.md) (F2). F1 conserva párrafos iniciales con decisiones abiertas y respuestas posteriores que las concretan: se adopta la orientación a calidad, eficiencia y mejora de tiempos, el contacto inicial por WhatsApp y el seguimiento formal por correo. F2 confirma los canales y añade requisitos de presentación. Estas precisiones no demuestran resultados del servicio ni alteran el contenido de Analysis.
 
 Todos los requisitos descritos a continuación integran el MVP. Los criterios numéricos de calidad y el español como idioma inicial son propuestas explícitas para esta revisión, no decisiones previas atribuidas al cliente. El estado de la etapa se refleja en el encabezado y su fuente de verdad es `odiseo.settings.json`.
 
@@ -40,11 +40,11 @@ El contenido debe cubrir: rumbo y alcance acordados; entregables revisables; con
 
 ### REQ-003 — Recorrido de las seis etapas · P0
 
-Se deben presentar bloques apilados verticalmente, en este orden: Discovery, Requirements, Design, Architecture, Specification y Delivery. Cada bloque debe explicar brevemente su propósito, qué se define, qué entregable queda y qué revisa el profesional. Fuente: F1, F2 y organización metodológica del proyecto (F3). Historias: HU-002 y HU-003.
+Se deben presentar bloques apilados verticalmente, en este orden: Analysis, Requirements, Design, Architecture, Specification y Delivery. Cada bloque debe explicar brevemente su propósito, qué se define, qué entregable queda y qué revisa el profesional. Fuente: F1, F2 y organización metodológica del proyecto (F3). Historias: HU-002 y HU-003.
 
 **Aceptación:** existen seis bloques identificables y en el orden indicado, con los cuatro aspectos cubiertos. La explicación puede usar equivalentes en español y debe ser comprensible para el público objetivo. Se describen los resultados así:
 
-- **Discovery:** necesidad, público, valor y alcance; documento de descubrimiento revisado para acordar el rumbo.
+- **Analysis:** necesidad, público, valor y alcance; documento de análisis revisado para acordar el rumbo.
 - **Requirements:** capacidades, reglas, prioridades y aceptación; documento de requisitos revisado para acordar qué debe cumplirse.
 - **Design:** estructura, identidad, contenido e interacción; documento de diseño y apoyos visuales cuando correspondan, revisados para comprobar coherencia y usabilidad.
 - **Architecture:** decisiones técnicas y límites; documento de arquitectura revisado para evaluar viabilidad y correspondencia con lo acordado.
@@ -69,7 +69,7 @@ La página debe ofrecer una dirección de correo pública confirmada, identifica
 
 El pie debe incluir una fotografía circular de Ricardo Castillo, su nombre, la atribución «by Ricardo Castillo», una frase que explique su intervención profesional y enlaces a su web y a su perfil de LinkedIn. Fuente: F1 y F2. Historia: HU-005.
 
-**Aceptación:** se observan todos los elementos; una frase como «Método y revisión profesional por Ricardo Castillo» describe su responsabilidad. Los enlaces se identifican por su destino y conducen a `https://www.ricardocastillo.com` y al LinkedIn confirmado: `https://www.linkedin.com/in/ricardocastillo-dev/`, respectivamente. La fotografía se encuentra en /docs del stage de discovery.
+**Aceptación:** se observan todos los elementos; una frase como «Método y revisión profesional por Ricardo Castillo» describe su responsabilidad. Los enlaces se identifican por su destino y conducen a `https://www.ricardocastillo.com` y al LinkedIn confirmado: `https://www.linkedin.com/in/ricardocastillo-dev/`, respectivamente. La fotografía se encuentra en /docs del stage de analysis.
 
 ### REQ-007 — Video ambiental y alternativa estática · P1
 
@@ -77,7 +77,7 @@ El video debe expresar la metáfora descrita en F2: un guerrero avanza hacia la 
 
 **Aceptación:** con el recurso definitivo se comprueba la secuencia, la independencia de los textos y del logo. Si hay reproducción automática, existe un control accesible para pausar y reanudar, con estado comprensible. Con reproducción bloqueada, error de carga o movimiento reducido, aparece la alternativa estática y se conservan contenido y contacto. No se requiere autoplay para completar el recorrido. No se acepta como cumplimiento un archivo PNG tratado como video. El video puede aparece en el bloque principal como contenido o bien, como recurso estético en forma de background con opacidad, esto será determinado una vez quede aprobado el diseño.
 
-**Disponibilidad:** F2 declara que hay un MP4 en Discovery; `logo-video.png` se encuentra en /docs del stage de discovery.
+**Disponibilidad:** F2 declara que hay un MP4 en Analysis; `logo-video.png` se encuentra en /docs del stage de analysis.
 
 ### REQ-008 — Transiciones con profundidad perceptible · P1
 
@@ -148,8 +148,8 @@ Comprensión, relevancia percibida, consultas y contratación son mediciones de 
 - **D-001 — Contactos públicos:** faltan número de WhatsApp con código de país, correo y URL de LinkedIn. Puede diseñarse su ubicación; deben confirmarse antes de cerrar enlaces en Specification y comprobarse antes de publicar. No usar datos de ejemplo en producción.
 Decisión sobre esto: email: abcdise@gmail.com, LinkedIn: https://www.linkedin.com/in/ricardocastillo-dev/, WP: +598 98305205
 
-- **D-002 — Recursos de identidad:** falta localizar o aportar el MP4 y la fotografía de Ricardo. Design debe revisar el video, retrato, logo y la imagen alternativa. El logo y la paleta se referencian desde Discovery sin duplicarlos. La ausencia del MP4 no elimina REQ-007; impide verificarlo hasta disponer del recurso.
-Decisión sobre esto: Foto de Ricardo: ../stages/01-discovery/docs/foto-perfil.jpg, Video: ../stages/01-discovery/docs/video-ia-odiseo.mp4, Logo: ../stages/01-discovery/docs/odiseo-final.png, Place Holder para el video: ../stages/01-discovery/docs/placeholder.png, Paletta de colores: ../stages/01-discovery/docs/paleta-de-colores.jpg
+- **D-002 — Recursos de identidad:** falta localizar o aportar el MP4 y la fotografía de Ricardo. Design debe revisar el video, retrato, logo y la imagen alternativa. El logo y la paleta se referencian desde Analysis sin duplicarlos. La ausencia del MP4 no elimina REQ-007; impide verificarlo hasta disponer del recurso.
+Decisión sobre esto: Foto de Ricardo: [foto-perfil.jpeg](../01-analysis/docs/foto-perfil.jpeg), Video: [video-ia-odiseo.mp4](../01-analysis/docs/video-ia-odiseo.mp4), Logo: [odiseo-final.png](../01-analysis/docs/odiseo-final.png), Place Holder para el video: [placeholder.png](../01-analysis/docs/placeholder.png), Paleta de colores: [paleta-de-colores.jpeg](../01-analysis/docs/paleta-de-colores.jpeg).
 
 - **D-003 — Idioma y umbrales propuestos:** revisar el español inicial, los criterios de accesibilidad, el protocolo de rendimiento y la matriz de navegadores antes de aprobar este documento. Son propuestas proporcionadas a una onepage; no resultados ni acuerdos previos.
 Decisión sobre esto: La one page será en español y hasta no ser la versión final, no se pedirá crear la versión en inglés, pero se debe contemplar en la arquitectura o especificación, que los textos deberán estar en fuentes independientes y dinámicas para que se pueda realizar fácilmente una traducción y no dentro del propio HTML de la página de forma estática.
@@ -167,12 +167,13 @@ Estos pendientes permiten consolidar el contrato y preparar su revisión; no equ
 
 ## Fuentes y registro de cambios
 
-- **F1:** [DISCOVERY.md, versión 0.3.0](../01-discovery/DISCOVERY.md), documento madre aprobado de entrada; público, necesidad, propuesta, límites, responsabilidad y precisiones comerciales. Su aprobación no aporta por sí sola mediciones de eficacia.
+- **F1:** [ANALYSIS.md, versión 0.3.1](../01-analysis/ANALYSIS.md), documento madre de entrada; su versión 0.3.0 estuvo aprobada antes del renombre. El contenido actual está invalidado y requiere revisión; cubre público, necesidad, propuesta, límites, responsabilidad y precisiones comerciales. La aprobación previa no aporta por sí sola mediciones de eficacia.
 - **F2:** [Notes.md](docs/Notes.md), material original de Requirements; recorrido vertical, contacto, dominio, seis etapas, video, profundidad 3D, adaptación e identidad profesional.
 - **F3:** [README.md](../../README.md) y configuración de etapas de `odiseo.settings.json`; alcance estático y secuencia del método. No son evidencia de mercado ni una elección de stack.
 - **F4:** [WCAG 2.2 — W3C](https://www.w3.org/TR/WCAG22/), consultada el 2026-12-05; referencia para los controles concretos de accesibilidad propuestos, sin afirmar una auditoría integral.
 - **F5:** [Web Vitals — web.dev](https://web.dev/articles/vitals), consultada el 2026-12-05; referencia de umbrales de carga y estabilidad, diferenciando laboratorio y usuarios reales.
-- **Recursos referenciados desde F1:** [odiseo-final.png](../01-discovery/docs/odiseo-final.png), [paleta-de-colores.jpeg](../01-discovery/docs/paleta-de-colores.jpeg) y [brief odiseo.md](../01-discovery/docs/odiseo.md). La disponibilidad de imágenes no acredita la disponibilidad del video.
+- **Recursos referenciados desde F1:** [odiseo-final.png](../01-analysis/docs/odiseo-final.png), [paleta-de-colores.jpeg](../01-analysis/docs/paleta-de-colores.jpeg) y [brief odiseo.md](../01-analysis/docs/odiseo.md). La disponibilidad de imágenes no acredita la disponibilidad del video.
 
-- **0.2.0 — 2026-12-05:** consolidación desde Discovery y Notes.md; ocho requisitos funcionales, seis de calidad, seis reglas de negocio e historias trazables con criterios de aceptación. Priorización del MVP, propuestas de calidad y pendientes de contacto y recursos explícitos. Retiro del marcador de plantilla tras revisión documental.
+- **0.2.1 — 2026-12-17:** se renombra Discovery como Analysis y se actualizan referencias y rutas de los recursos; etapa invalidada y pendiente de revisión humana.
+- **0.2.0 — 2026-12-05:** consolidación desde Analysis y Notes.md; ocho requisitos funcionales, seis de calidad, seis reglas de negocio e historias trazables con criterios de aceptación. Priorización del MVP, propuestas de calidad y pendientes de contacto y recursos explícitos. Retiro del marcador de plantilla tras revisión documental.
 - **0.1.0:** plantilla inicial.

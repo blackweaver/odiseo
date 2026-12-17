@@ -77,19 +77,25 @@ class RuntimeTests(unittest.TestCase):
             shutil.copytree(PROJECT/directory, self.root/directory)
         shutil.copytree(self.root/'templates/stages',self.root/'stages')
         shutil.copy2(self.root/'templates/odiseo.settings.json',self.root/'odiseo.settings.json')
-        shutil.copy2(PROJECT/'odiseo',self.root/'odiseo')
+        shutil.copy2(PROJECT/'odiseo.py',self.root/'odiseo.py')
         shutil.copy2(PROJECT/'AGENTS.md',self.root/'AGENTS.md')
         shutil.copy2(PROJECT/'.gitignore',self.root/'.gitignore')
         for layer in ['frontend','backend']:
             (self.root/layer).mkdir()
             (self.root/layer/'app.js').write_text('const value = "SOURCE_'+layer.upper()+'";\n')
-        subprocess.run(['bash',str(self.root/'scripts/init-private.sh')],check=True,capture_output=True)
+        subprocess.run([sys.executable,str(self.root/'scripts/init_private.py')],check=True,capture_output=True)
         self.bin = Path(self.temp.name)/'mock bin'
         self.bin.mkdir()
         for name in ['codex','claude','copilot','cursor-agent']:
             file=self.bin/name
             file.write_text(MOCK)
             file.chmod(0o755)
+        self.adapters={name:[sys.executable,str(self.bin/name)]
+                       for name in ['codex','claude','copilot','cursor-agent']}
+        providers=self.root/'.ai-private/config/providers.json'
+        provider_data=json.loads(providers.read_text())
+        provider_data['adapters']=self.adapters
+        providers.write_text(json.dumps(provider_data))
         self.capture=Path(self.temp.name)/'provider-calls.jsonl'
         self.environment=dict(os.environ,PATH=str(self.bin)+os.pathsep+os.environ.get('PATH',''),
                               ODISEO_TEST_CAPTURE=str(self.capture))
@@ -105,7 +111,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
     def approve_specification(self):
-        for name in ['discovery','requirements','design','architecture','specification']:
+        for name in ['analysis','requirements','design','architecture','specification']:
             item=self.data()['stages'][name]
             mother=self.root/item['directory']/item['output']
             mother.write_text('---\nstage: '+name+'\nstatus: pending\nversion: 0.1.0\n---\n\n# '+name+'\n\nCONTRACT_'+name.upper()+' REQ-001\n')
@@ -123,7 +129,7 @@ class RuntimeTests(unittest.TestCase):
         environment=dict(self.environment)
         if mode:
             environment['ODISEO_TEST_MODE']=mode
-        result=subprocess.run(['bash',str(self.root/'odiseo'),*arguments],cwd=cwd or self.root,
+        result=subprocess.run([sys.executable,str(self.root/'odiseo.py'),*arguments],cwd=cwd or self.root,
                               env=environment,text=True,capture_output=True)
         if success:
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
@@ -135,6 +141,8 @@ class RuntimeTests(unittest.TestCase):
         return [json.loads(line) for line in self.capture.read_text().splitlines()] if self.capture.exists() else []
 
     def provider_config(self,value):
+        value=dict(value)
+        value['adapters']={**self.adapters,**value.get('adapters',{})}
         (self.root/'.ai-private/config/providers.json').write_text(json.dumps(value))
 
     def test_every_engineering_task_blocks_before_provider_when_specification_is_pending(self):

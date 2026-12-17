@@ -2,7 +2,7 @@
 
 Review the implementation against the plan, contracts, and criteria.
 
-Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
+Read AGENTS.md and the applicable rules. Run `python3 scripts/workflow.py check <layer> --execution` before working. Follow the states and approvals described in the README.
 
 1. Inspect changes and test evidence; distinguish defects from preferences.
 2. Record severity, file, affected requirement, and the condition that reproduces the problem.

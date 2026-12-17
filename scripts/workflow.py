@@ -3,7 +3,6 @@
 import argparse
 import contextlib
 import datetime
-import fcntl
 import hashlib
 import json
 import os
@@ -11,6 +10,9 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from portable_lock import file_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = ROOT / "odiseo.settings.json"
@@ -324,10 +326,9 @@ def perform(data, args):
 
 @contextlib.contextmanager
 def settings_lock():
-    key = hashlib.sha256(str(SETTINGS).encode()).hexdigest()[:24]
+    key = hashlib.sha256(os.path.normcase(str(SETTINGS)).encode()).hexdigest()[:24]
     lock = Path(tempfile.gettempdir()) / ("odiseo-" + key + ".lock")
-    with lock.open("a") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
+    with lock.open("a+") as handle, file_lock(handle):
         yield
 
 

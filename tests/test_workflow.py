@@ -1,6 +1,7 @@
 """Pruebas de comportamiento en copias temporales; nunca aprueban el proyecto real."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -69,18 +70,18 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(text.count("\nstatus:"), 1)
 
     def test_status_header_tracks_transitions_without_changing_body(self):
-        path = self.root / "stages/01-discovery/DISCOVERY.md"
+        path = self.root / "stages/01-analysis/ANALYSIS.md"
         body = path.read_text().split("\n---\n", 1)[1]
         for status in ("in_progress", "failed", "in_progress", "in_review"):
-            self.run_control("state", "discovery", status)
-            self.assert_status_header("discovery")
+            self.run_control("state", "analysis", status)
+            self.assert_status_header("analysis")
             self.assertEqual(path.read_text().split("\n---\n", 1)[1], body)
         before = path.read_bytes()
-        self.run_control("approve", "discovery", "--by", "Prueba", success=False)
+        self.run_control("approve", "analysis", "--by", "Prueba", success=False)
         self.assertEqual(path.read_bytes(), before)
 
     def test_status_header_mismatch_fails_checks_without_writing(self):
-        path = self.root / "stages/01-discovery/DISCOVERY.md"
+        path = self.root / "stages/01-analysis/ANALYSIS.md"
         for header in ("status: approved", "", "status: pending\nstatus: pending"):
             text = path.read_text()
             path.write_text(text.replace("status: pending", header, 1))
@@ -88,13 +89,13 @@ class WorkflowTests(unittest.TestCase):
             settings = (self.root / "odiseo.settings.json").read_bytes()
             result = self.run_control("validate", success=False)
             self.assertIn("desincronizado", result.stderr)
-            self.run_control("check", "discovery", success=False)
+            self.run_control("check", "analysis", success=False)
             self.assertEqual(path.read_bytes(), before)
             self.assertEqual((self.root / "odiseo.settings.json").read_bytes(), settings)
             path.write_text(text)
 
     def approve_specification(self):
-        for name in ("discovery", "requirements", "design", "architecture", "specification"):
+        for name in ("analysis", "requirements", "design", "architecture", "specification"):
             self.approve_stage(name)
 
     def approve_execution(self, name):
@@ -112,37 +113,37 @@ class WorkflowTests(unittest.TestCase):
 
     def test_initial_project_is_valid_but_requirements_are_blocked(self):
         self.run_control("validate")
-        self.run_control("check", "discovery")
+        self.run_control("check", "analysis")
         result = self.run_control("check", "requirements", success=False)
-        self.assertIn("discovery no está aprobada", result.stderr)
-        self.run_control("check", "discovery", "--approved", success=False)
+        self.assertIn("analysis no está aprobada", result.stderr)
+        self.run_control("check", "analysis", "--approved", success=False)
 
     def test_rejects_shortcuts_and_unfinished_templates_without_writing(self):
         original = (self.root / "odiseo.settings.json").read_bytes()
-        self.run_control("state", "discovery", "approved", success=False)
+        self.run_control("state", "analysis", "approved", success=False)
         self.assertEqual(original, (self.root / "odiseo.settings.json").read_bytes())
-        self.run_control("state", "discovery", "in_progress")
-        self.run_control("state", "discovery", "in_review")
-        self.run_control("approve", "discovery", "--by", "Prueba", success=False)
-        self.complete_stage("discovery")
-        self.run_control("approve", "discovery", success=False)
-        self.assertEqual(self.data()["stages"]["discovery"]["status"], "in_review")
+        self.run_control("state", "analysis", "in_progress")
+        self.run_control("state", "analysis", "in_review")
+        self.run_control("approve", "analysis", "--by", "Prueba", success=False)
+        self.complete_stage("analysis")
+        self.run_control("approve", "analysis", success=False)
+        self.assertEqual(self.data()["stages"]["analysis"]["status"], "in_review")
 
     def test_approval_records_exact_hash_and_unlocks_next_stage(self):
-        self.approve_stage("discovery")
-        self.assert_status_header("discovery")
-        stage = self.data()["stages"]["discovery"]
+        self.approve_stage("analysis")
+        self.assert_status_header("analysis")
+        stage = self.data()["stages"]["analysis"]
         path = self.root / stage["directory"] / stage["output"]
         expected = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
         self.assertEqual(stage["approval"]["documentHash"], expected)
         self.assertEqual(stage["approval"]["approvedBy"], "Profesional de prueba")
         self.assertTrue(stage["approval"]["approvedAt"].endswith("Z"))
         self.run_control("check", "requirements")
-        self.run_control("state", "discovery", "in_progress", success=False)
+        self.run_control("state", "analysis", "in_progress", success=False)
 
     def test_modified_approved_mother_blocks_recursively_without_mutating(self):
         self.approve_specification()
-        stage = self.data()["stages"]["discovery"]
+        stage = self.data()["stages"]["analysis"]
         path = self.root / stage["directory"] / stage["output"]
         path.write_text(path.read_text() + "\nCambio posterior.\n")
         original = (self.root / "odiseo.settings.json").read_bytes()
@@ -158,22 +159,22 @@ class WorkflowTests(unittest.TestCase):
         data["stages"]["specification"]["contracts"].append(str(contract.relative_to(self.root)))
         self.write_data(data)
         self.approve_specification()
-        raw = self.root / "stages/01-discovery/docs/mis-notas.md"
+        raw = self.root / "stages/01-analysis/docs/mis-notas.md"
         raw.write_text("Nota adicional, sin formato ni nombre obligatorio.\n")
         self.run_control("check", "specification", "--approved")
         contract.write_text(contract.read_text() + "\nCambio de contrato aprobado.\n")
         self.run_control("check", "frontend", "--execution", success=False)
 
     def test_free_materials_and_only_mother_document_allow_next_stage(self):
-        docs = self.root / "stages/01-discovery/docs"
+        docs = self.root / "stages/01-analysis/docs"
         (docs / "mi-idea.md").write_text("Descripción libre del proyecto.\n")
         (docs / "mis-referencias.md").write_text("Referencias sin plantilla fija.\n")
         (docs / "logo.png").write_bytes(b"synthetic-image-fixture")
-        self.approve_stage("discovery")
+        self.approve_stage("analysis")
         self.run_control("check", "requirements")
         data = self.data()
-        self.assertEqual(data["stages"]["discovery"]["contracts"], [])
-        self.assertEqual(len(data["stages"]["discovery"]["approval"]["documentHashes"]), 1)
+        self.assertEqual(data["stages"]["analysis"]["contracts"], [])
+        self.assertEqual(len(data["stages"]["analysis"]["approval"]["documentHashes"]), 1)
         self.approve_specification_remaining()
         self.run_control("check", "frontend", "--execution")
 
@@ -182,20 +183,20 @@ class WorkflowTests(unittest.TestCase):
             self.approve_stage(name)
 
     def test_rejection_requires_reason_and_can_be_corrected(self):
-        self.run_control("state", "discovery", "in_progress")
-        self.run_control("state", "discovery", "in_review")
-        self.run_control("reject", "discovery", "--by", "Prueba", success=False)
-        self.run_control("reject", "discovery", "--by", "Prueba", "--reason", "Corregir alcance")
-        self.assertEqual(self.data()["stages"]["discovery"]["status"], "rejected")
-        self.assert_status_header("discovery")
-        self.run_control("state", "discovery", "in_progress")
+        self.run_control("state", "analysis", "in_progress")
+        self.run_control("state", "analysis", "in_review")
+        self.run_control("reject", "analysis", "--by", "Prueba", success=False)
+        self.run_control("reject", "analysis", "--by", "Prueba", "--reason", "Corregir alcance")
+        self.assertEqual(self.data()["stages"]["analysis"]["status"], "rejected")
+        self.assert_status_header("analysis")
+        self.run_control("state", "analysis", "in_progress")
 
     def test_invalidation_propagates_to_started_work_and_preserves_pending(self):
         self.approve_specification()
         self.run_control("state", "frontend", "planning", "--execution")
-        self.run_control("invalidate", "discovery", "--reason", "Cambio de alcance")
+        self.run_control("invalidate", "analysis", "--reason", "Cambio de alcance")
         data = self.data()
-        for name in ("discovery", "requirements", "design", "architecture", "specification"):
+        for name in ("analysis", "requirements", "design", "architecture", "specification"):
             self.assert_status_header(name)
             self.assertEqual(data["stages"][name]["status"], "outdated")
             self.assertIsNone(data["stages"][name]["approval"])
@@ -206,7 +207,7 @@ class WorkflowTests(unittest.TestCase):
         self.assert_status_header("delivery")
         self.run_control("validate")
         self.run_control("state", "requirements", "in_progress", success=False)
-        self.run_control("state", "discovery", "in_progress")
+        self.run_control("state", "analysis", "in_progress")
 
     def test_implementation_requires_a_reviewed_unchanged_plan(self):
         self.approve_specification()
@@ -264,11 +265,11 @@ class WorkflowTests(unittest.TestCase):
 
     def test_graph_cycles_and_paths_outside_project_are_rejected(self):
         data = self.data()
-        data["stages"]["discovery"]["requires"] = ["delivery"]
+        data["stages"]["analysis"]["requires"] = ["delivery"]
         self.write_data(data)
         result = self.run_control("validate", success=False)
         self.assertIn("Ciclo", result.stderr)
-        data["stages"]["discovery"]["requires"] = []
+        data["stages"]["analysis"]["requires"] = []
         data["stages"]["specification"]["contracts"] = ["../outside.md"]
         self.write_data(data)
         self.run_control("validate", success=False)
@@ -276,21 +277,53 @@ class WorkflowTests(unittest.TestCase):
     def test_private_initializer_restores_missing_resources_without_overwriting(self):
         private = self.root / ".ai-private"
         shutil.rmtree(private)
-        script = self.root / "scripts/init-private.sh"
-        subprocess.run(["bash", str(script)], check=True, capture_output=True)
+        script = self.root / "scripts/init_private.py"
+        subprocess.run([sys.executable, str(script)], check=True, capture_output=True)
         config = private / "config/providers.json"
         config.write_text('{"custom": true}\n')
-        subprocess.run(["bash", str(script)], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(script)], check=True, capture_output=True)
         self.assertEqual(json.loads(config.read_text()), {"custom": True})
         self.assertTrue((private / "planning/frontend/PLAN.md").is_file())
 
-    def test_bash_wrappers_work_outside_project_with_spaces(self):
-        result = subprocess.run(["bash", str(self.root / "scripts/check-stage.sh"), "discovery"],
+    def test_python_workflow_entrypoint_works_outside_project_with_spaces(self):
+        result = subprocess.run([sys.executable, str(self.root / "scripts/workflow.py"), "check", "analysis"],
                                 cwd=self.temp.name, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        result = subprocess.run(["bash", str(self.root / "scripts/execution-state.sh"), "frontend", "planning"],
+        result = subprocess.run([sys.executable, str(self.root / "scripts/workflow.py"), "state", "frontend", "planning", "--execution"],
                                 cwd=self.temp.name, text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0)
+
+    def test_python_launcher_finds_project_from_explicit_root_outside_it(self):
+        environment = dict(os.environ, ODISEO_PROJECT_ROOT=str(self.root))
+        result = subprocess.run([sys.executable, str(self.root / "odiseo.py"), "codex", "--dry"],
+                                cwd=self.temp.name, env=environment, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("DRY RUN", result.stdout)
+
+    def test_portable_file_lock_rejects_concurrent_process(self):
+        lock_path = Path(self.temp.name) / "portable.lock"
+        worker = (
+            "import sys,time; sys.path.insert(0,sys.argv[1]); "
+            "from portable_lock import file_lock; "
+            "handle=open(sys.argv[2],'a+'); "
+            "lock=file_lock(handle); lock.__enter__(); "
+            "print('locked',flush=True); time.sleep(10)"
+        )
+        process = subprocess.Popen([sys.executable, "-c", worker, str(self.root / "scripts"), str(lock_path)],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            self.assertEqual(process.stdout.readline().strip(), "locked")
+            sys.path.insert(0, str(PROJECT / "scripts"))
+            from portable_lock import file_lock
+            with lock_path.open("a+") as handle:
+                with self.assertRaises(BlockingIOError):
+                    with file_lock(handle, blocking=False):
+                        pass
+        finally:
+            process.terminate()
+            process.wait(timeout=5)
+            process.stdout.close()
+            process.stderr.close()
 
 
 if __name__ == "__main__":

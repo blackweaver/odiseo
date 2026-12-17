@@ -3,7 +3,6 @@
 import argparse
 import contextlib
 import datetime
-import fcntl
 import fnmatch
 import hashlib
 import importlib.util
@@ -17,6 +16,9 @@ import sys
 import tempfile
 import time
 import uuid
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from portable_lock import file_lock
 
 FAMILIES = {
     'planning': 'planning', 'feature': 'feature', 'fix': 'debug', 'debug': 'debug',
@@ -118,14 +120,18 @@ def transition(root, workflow, layer, state, reason):
 
 @contextlib.contextmanager
 def execution_lock(root, layer):
-    key = hashlib.sha256((str(root) + ':' + (layer or 'consultation')).encode()).hexdigest()[:24]
+    key = hashlib.sha256(os.path.normcase(str(root) + ':' + (layer or 'consultation')).encode()).hexdigest()[:24]
     path = Path(tempfile.gettempdir()) / ('odiseo-runtime-' + key + '.lock')
-    with path.open('a') as handle:
+    with path.open('a+') as handle:
+        lock = file_lock(handle, blocking=False)
         try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock.__enter__()
         except BlockingIOError:
             raise RuntimeError('Ya hay una tarea ejecutándose sobre esta capa.')
-        yield
+        try:
+            yield
+        finally:
+            lock.__exit__(*sys.exc_info())
 
 
 def preflight(root, workflow, task, layer):
@@ -409,7 +415,7 @@ def build_context(root, data, workflow, task, layer, request, config, preview=Fa
 
 
 def guard_snapshot(root, data, workflow, family, layer):
-    paths = [root/'odiseo.settings.json', root/'odiseo', root/'AGENTS.md']
+    paths = [root/'odiseo.settings.json', root/'odiseo', root/'odiseo.py', root/'odiseo.cmd', root/'AGENTS.md']
     paths += [p for p in (root/'scripts').iterdir() if p.is_file()]
     paths += list((root/'.agents').rglob('*.md'))
     for stage in data['stages'].values():
@@ -425,11 +431,21 @@ def check_snapshot(root, snapshot):
         require(file_hash(root/relative) == expected, 'Cambió un contrato o control durante la tarea: ' + relative)
 
 
+def windows_batch(command):
+    """Usar el shell de Windows solo para shims .cmd/.bat de proveedores."""
+    if os.name != 'nt':
+        return False
+    executable = shutil.which(command[0]) or command[0]
+    return Path(executable).suffix.lower() in {'.cmd', '.bat'}
+
+
 def execute(command, provider, root):
+    use_shell = windows_batch(command)
     if provider != 'cursor':
-        return subprocess.run(command, cwd=root).returncode
+        return subprocess.run(command, cwd=root, shell=use_shell).returncode
     # Cursor ya usa salida stream-json; mantener su texto incremental sin depender de jq.
-    process = subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, text=True)
+    process = subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, text=True,
+                               encoding='utf-8', errors='replace', shell=use_shell)
     for line in process.stdout:
         try:
             item = json.loads(line)

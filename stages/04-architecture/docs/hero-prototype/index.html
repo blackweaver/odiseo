@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Prototipo del hero · Odiseo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <video
+          class="hero__video"
+          muted
+          playsinline
+          preload="none"
+          poster="../../../01-analysis/docs/placeholder.png"
+          tabindex="-1"
+        >
+          <source
+            src="../../../01-analysis/docs/video-ia-odiseo.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <p class="hero__eyebrow">
+        Orquestación humana + IA para proyectos de aplicaciones
+      </p>
+
+      <div class="hero__layout">
+        <h1
+          class="hero__title"
+          id="hero-title"
+          aria-label="Un rumbo claro para tus proyectos de aplicaciones"
+        >
+          <span class="hero__title-line split">Un rumbo claro</span>
+          <span class="hero__title-line split">para tus proyectos</span>
+          <span class="hero__title-line split">de aplicaciones</span>
+        </h1>
+
+        <div class="hero__copy">
+          <p>
+            Odiseo organiza el desarrollo con IA en etapas conectadas y
+            revisadas por un profesional.
+          </p>
+          <p>
+            Para empresas que desarrollan aplicaciones para sus clientes, aporta
+            una base para acordar alcance, fundamentar presupuestos y planificar
+            tiempos con mayor claridad.
+          </p>
+
+          <a class="hero__action" href="https://wa.me/59898305205">
+            <span>Quiero saber más</span>
+            <span class="hero__arrow-window" aria-hidden="true">
+              <svg
+                class="hero__arrow hero__arrow--current"
+                viewBox="0 0 24 24"
+                focusable="false"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" />
+              </svg>
+              <svg
+                class="hero__arrow hero__arrow--incoming"
+                viewBox="0 0 24 24"
+                focusable="false"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <button class="hero__media-control" type="button" hidden>
+        <!--  <svg
+          class="hero__control-icon hero__control-icon--play"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M6 3.5v13l10-6.5z" />
+        </svg>
+        <svg
+          class="hero__control-icon hero__control-icon--pause"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M6.5 4v12M13.5 4v12" />
+        </svg>
+        <span data-control-label></span> -->
+      </button>
+    </main>
+  </body>
+</html>

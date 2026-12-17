@@ -1,6 +1,12 @@
 # Odiseo — orquestación simple
 
-Las Skills construyen el conocimiento del proyecto. El Bash transforma ese conocimiento en software. El profesional garantiza la coherencia entre ambos.
+Las Skills construyen el conocimiento del proyecto. La CLI de Odiseo transforma ese conocimiento en software. El profesional garantiza la coherencia entre ambos.
+
+## Requisitos
+
+- Python 3.9 o posterior, sin paquetes adicionales. En macOS/Linux usá `python3`; en Windows PowerShell, `py -3`.
+- Para ejecutar tareas reales, instalá y configurá la CLI de al menos un proveedor compatible, como Codex, Claude, Copilot o Cursor. La vista previa `--dry` no necesita un proveedor instalado.
+- Bash es opcional. Solo se usa en el wrapper corto `odiseo` de macOS/Linux. La invocación directa con Python no requiere Bash. En Windows podés usar `py -3 .\odiseo.py` o `odiseo.cmd`.
 
 ## Cómo trabajar en cada etapa
 
@@ -8,8 +14,8 @@ Cada etapa tiene solamente su documento madre y una carpeta libre de materiales:
 
 ```text
 stages/
-  01-discovery/
-    DISCOVERY.md
+  01-analysis/
+    ANALYSIS.md
     docs/
   02-requirements/
     REQUIREMENTS.md
@@ -38,7 +44,7 @@ Los archivos `.gitkeep` están vacíos: mantienen las carpetas docs/ en Git y no
 
 ## Etapas y documentos
 
-- `DISCOVERY.md`: objetivo, público, propuesta de valor, alcance y dudas relevantes.
+- `ANALYSIS.md`: objetivo, público, propuesta de valor, alcance y dudas relevantes.
 - `REQUIREMENTS.md`: requisitos identificados, prioridades y criterios verificables.
 - `DESIGN.md`: estructura de la página, identidad, recursos, comportamiento y accesibilidad.
 - `ARCHITECTURE.md`: decisiones técnicas, organización, publicación y límites.
@@ -49,20 +55,20 @@ Cada madre conserva metadatos de proyecto, etapa y versión, con `status:` debaj
 
 ## Ejemplo para comenzar
 
-Poné tus materiales en `stages/01-discovery/docs/` y pedí: «Aplicá la skill discovery, leé los materiales de docs/ y consolidá DISCOVERY.md. Dejalo en revisión».
+Poné tus materiales en `stages/01-analysis/docs/` y pedí: «Aplicá la skill analysis, leé los materiales de docs/ y consolidá ANALYSIS.md. Dejalo en revisión».
 
 ```bash
-./scripts/check-stage.sh discovery
+python3 scripts/workflow.py check analysis
 # Solo al comenzar, si todavía no está in_progress:
-./scripts/stage-state.sh discovery in_progress
+python3 scripts/workflow.py state analysis in_progress
 # Después de consolidar el documento madre:
-./scripts/stage-state.sh discovery in_review
+python3 scripts/workflow.py state analysis in_review
 # Lo ejecuta el profesional tras revisar ese entregable:
-./scripts/approve-stage.sh discovery --by "Ricardo"
-./scripts/check-stage.sh requirements
+python3 scripts/workflow.py approve analysis --by "Ricardo"
+python3 scripts/workflow.py check requirements
 ```
 
-Discovery → Requirements → Design → Architecture → Specification es el recorrido antes del planning técnico. Delivery va después de la implementación.
+Analysis → Requirements → Design → Architecture → Specification es el recorrido antes del planning técnico. Delivery va después de la implementación.
 
 ## Cuándo crear el diseño en Figma
 
@@ -152,9 +158,9 @@ Después de revisar Figma, pedile a la skill design que incorpore el enlace y la
 
 ## Comenzar otro proyecto
 
-`templates/stages/` conserva los seis documentos madre iniciales y sus docs/ vacíos. `templates/odiseo.settings.json` conserva estados pending, aprobaciones nulas e historiales vacíos. Discovery mantiene allí su plantilla breve, anterior a la consolidación del proyecto actual.
+`templates/stages/` conserva los seis documentos madre iniciales y sus docs/ vacíos. `templates/odiseo.settings.json` conserva estados pending, aprobaciones nulas e historiales vacíos. Analysis mantiene allí su plantilla breve, anterior a la consolidación del proyecto actual.
 
-Para empezar de nuevo en una copia del proyecto, archivar primero stages/, el JSON y .ai-private/; después copiar las plantillas y ejecutar `scripts/init-private.sh`. No basta con reemplazar los documentos: también deben restaurarse los estados y los recursos locales para no heredar aprobaciones ni planes anteriores. El procedimiento completo está en [templates/README.md](templates/README.md).
+Para empezar de nuevo en una copia del proyecto, archivar primero stages/, el JSON y .ai-private/; después copiar las plantillas y ejecutar `python3 scripts/init_private.py` (en Windows, `py -3 scripts/init_private.py`). No basta con reemplazar los documentos: también deben restaurarse los estados y los recursos locales para no heredar aprobaciones ni planes anteriores. El procedimiento completo está en [templates/README.md](templates/README.md).
 
 Estas plantillas no se sincronizan con el trabajo de stages/ ni lo reemplazan automáticamente. Su configuración inicial requiere frontend para Delivery y deja backend opcional; ajustar el alcance para cada proyecto.
 
@@ -171,50 +177,67 @@ Estas plantillas no se sincronizan con el trabajo de stages/ ni lo reemplazan au
 Flujo habitual: `pending → in_progress → in_review → approved`. Desde rejected, outdated o failed se retoma in_progress. Para editar una etapa aprobada, invalidarla primero. El bloqueo se calcula desde las dependencias; no se persiste como otro estado.
 
 ```bash
-./scripts/reject-stage.sh discovery --by "Ricardo" --reason "Aclarar el público"
-./scripts/invalidate-stage.sh discovery --reason "Cambio de alcance"
-./scripts/validate-project.sh
+python3 scripts/workflow.py reject analysis --by "Ricardo" --reason "Aclarar el público"
+python3 scripts/workflow.py invalidate analysis --reason "Cambio de alcance"
+python3 scripts/workflow.py validate
 ```
 
 Los checks verifican integridad sin escribir estados. Invalidar marca outdated las dependientes ya iniciadas y conserva los archivos y el historial. Las etapas pendientes siguen pendientes.
 
 ## Cómo correr el nuevo comando Odiseo
 
-Esta guía usa frontend porque este proyecto es una onepage estática. Los identificadores REQ-001 y REQ-002 son ejemplos: reemplazalos por los requisitos y features de tu especificación aprobada. Ejecutá cada paso cuando corresponda; los ejemplos no son un script para correr todo de una vez.
+Esta guía usa frontend porque este proyecto es una onepage estática. REQ-001, REQ-002 y TCK-001 son ejemplos: reemplazalos por los requisitos y tickets de tu Specification aprobada. Ejecutá cada paso cuando corresponda; los ejemplos no son un script para correr todo de una vez.
 
 ### 1. Ubicate en el proyecto
 
 Abrí una terminal en la carpeta raíz que contiene `odiseo.settings.json`. Podés usar la terminal integrada de VS Code.
 
-```bash
-# Comprobar qué ejecutable global se está usando:
+Los ejemplos de esta guía usan `odiseo` como nombre de un lanzador global instalado en el `PATH`. En macOS/Linux, ese lanzador es un wrapper Bash que busca la raíz del proyecto y luego ejecuta el runtime Python. En Windows, `odiseo.cmd` hace lo mismo desde `cmd.exe` o PowerShell. La lógica de tareas, proveedores, estados y bloqueos está en Python.
+
+Para ejecutar directamente desde la copia del proyecto, sin el wrapper Bash, usá `python3 odiseo.py` en macOS/Linux o `py -3 .\odiseo.py` en Windows PowerShell. `odiseo.py` encuentra la raíz y llama a `scripts/runtime.py`.
+
+```sh
 command -v odiseo
-# Consultar la ayuda:
 odiseo --help
 ```
 
-El primer comando debería mostrar la ruta del ejecutable, por ejemplo `~/bin/odiseo`. Si el comando global todavía no está disponible en otra computadora, desde la raíz podés usar la copia del repositorio:
-
-```bash
-bash ./odiseo codex --dry
+```powershell
+Get-Command odiseo
+odiseo --help
 ```
 
-El archivo de bin y el archivo `odiseo` del repositorio son lanzadores Bash. Encuentran la raíz del proyecto y ejecutan su `scripts/runtime.py`; ese módulo carga los prompts y el contexto y llama al proveedor. `scripts/workflow.py` controla estados y aprobaciones. Por eso el proyecto necesita la estructura completa, no solamente el archivo de bin.
+La consulta debería mostrar la ruta del ejecutable, por ejemplo `~/bin/odiseo` en macOS/Linux o la ruta de `odiseo.cmd` en Windows. Si el comando global todavía no está disponible en otra computadora, desde la raíz podés usar la copia del repositorio:
+
+```sh
+python3 odiseo.py codex --dry
+```
+
+```powershell
+py -3 .\odiseo.py codex --dry
+```
+
+`scripts/runtime.py` carga los prompts y el contexto y llama al proveedor. `scripts/workflow.py` controla estados y aprobaciones. Para instalar el comando global en Windows, colocá `odiseo.cmd` y `odiseo.py` juntos en una carpeta incluida en `PATH`. En macOS/Linux, el archivo `odiseo` puede instalarse en `~/bin`. En todos los casos se necesita la estructura completa del proyecto, no solamente el lanzador.
 
 El comando global también funciona desde una subcarpeta del proyecto, como frontend/. Para indicar la raíz desde una ubicación externa:
 
-```bash
-# Reemplazá /ruta/a/tu/proyecto por la ruta real:
+```sh
 ODISEO_PROJECT_ROOT="/ruta/a/tu/proyecto" odiseo codex --dry
 ```
 
-Los comandos que empiezan con `./scripts/` o `python3 scripts/` en esta guía se ejecutan desde la raíz del proyecto.
+```powershell
+$env:ODISEO_PROJECT_ROOT = "C:\ruta\a\tu\proyecto"
+odiseo codex --dry
+```
+
+Los comandos `python3` de esta guía se ejecutan desde la raíz en macOS/Linux. En Windows PowerShell, reemplazá `python3` por `py -3`. Los wrappers `.sh` se conservan como comodidad para Bash en macOS/Linux; la CLI principal y los controles no requieren Bash.
 
 ### 2. Entendé las partes del comando
 
 ```text
 odiseo <proveedor> <tarea> <capa> "pedido"
 ```
+
+En esta sintaxis, `odiseo` representa el lanzador global. Si corrés el proyecto sin instalarlo, anteponé el comando Python de tu sistema a los ejemplos.
 
 Por ejemplo:
 
@@ -228,7 +251,7 @@ odiseo codex feature frontend "Implementá REQ-001 según el plan aprobado"
 - `frontend`: la capa sobre la que se trabaja y cuyo plan se utilizará.
 - El texto entre comillas: tu pedido concreto. Las comillas mantienen el mensaje como un argumento aunque contenga espacios.
 
-En un proyecto que incluya backend, se usa backend en esa posición. La carpeta de código, el plan y la evidencia de cada capa se obtienen del JSON; no se eligen según dónde esté instalado el Bash. En esta página no hace falta implementar ni aprobar backend.
+En un proyecto que incluya backend, se usa backend en esa posición. La carpeta de código, el plan y la evidencia de cada capa se obtienen del JSON, independientemente del sistema operativo. En esta página no hace falta implementar ni aprobar backend.
 
 ### 3. Inspeccioná primero con --dry
 
@@ -249,16 +272,16 @@ La vista previa no llama al proveedor ni genera PLAN.md o PLAN.html; tampoco cam
 
 ### 4. Generá el planning después de aprobar Specification
 
-Primero consolidá y aprobá Discovery, Requirements, Design, Architecture y Specification mediante sus skills y controles. Podés comprobar si ya está habilitado el trabajo técnico:
+Primero consolidá y aprobá Analysis, Requirements, Design, Architecture y Specification mediante sus skills y controles. Podés comprobar si ya está habilitado el trabajo técnico:
 
 ```bash
-./scripts/check-stage.sh specification --approved
+python3 scripts/workflow.py check specification --approved
 ```
 
 Cuando esa comprobación sea correcta:
 
 ```bash
-odiseo codex planning frontend "Prepará el plan para implementar la página según Specification. Dividilo en features pequeñas con criterios verificables"
+odiseo codex planning frontend "Prepará el plan técnico con los tickets TCK aprobados en Specification. Vinculá tareas con REQ, archivos, dependencias, pruebas y PRs"
 ```
 
 Planning comienza desde pending, planning, failed u outdated. El comando real pasa la capa a planning y, al finalizar correctamente, la deja en plan_review. Debe producir:
@@ -268,12 +291,19 @@ Planning comienza desde pending, planning, failed u outdated. El comando real pa
 .ai-private/planning/frontend/PLAN.html
 ```
 
-El Markdown contiene arquitectura, archivos que se crearán o modificarán, riesgos, orden de implementación, pruebas y división en PRs pequeñas. Es la fuente del plan que después utilizará feature. El HTML es la presentación navegable del mismo contenido, con secciones, fases/features y filtros. Ambos deben estar actualizados antes de pasar a revisión.
+El Markdown traduce los tickets aprobados de Specification en tareas técnicas y contiene su trazabilidad con REQ, archivos que se crearán o modificarán, riesgos, orden, pruebas y división en PRs pequeñas. No cambia el alcance ni los criterios de aceptación de los tickets. Es la fuente del plan que después utilizará feature. El HTML es la presentación navegable del mismo contenido, con tickets, tareas, fases y filtros. Ambos deben estar actualizados antes de pasar a revisión.
 
 Abrí PLAN.md en VS Code. En macOS podés abrir el navegable con:
 
-```bash
+```sh
+# macOS:
 open .ai-private/planning/frontend/PLAN.html
+# Linux:
+xdg-open .ai-private/planning/frontend/PLAN.html
+```
+
+```powershell
+Start-Process .ai-private/planning/frontend/PLAN.html
 ```
 
 Odiseo registra el resultado cuando termina el proceso del proveedor. Mientras ese proceso siga abierto, la tarea todavía está en curso. Planning prepara el trabajo; no implementa la aplicación.
@@ -283,7 +313,7 @@ Odiseo registra el resultado cuando termina el proceso del proveedor. Mientras e
 Si el plan necesita cambios antes de aprobarlo, devolvelo a planning y pedí una nueva versión:
 
 ```bash
-./scripts/execution-state.sh frontend planning
+python3 scripts/workflow.py state frontend planning --execution
 odiseo codex planning frontend "Ajustá el plan: separá navegación y sección principal en features independientes"
 ```
 
@@ -345,7 +375,7 @@ odiseo codex review frontend "Revisá nuevamente el resultado y la evidencia"
 Fix retoma implementing desde changes_requested y carga los hallazgos y la evidencia disponibles. Si vos detectás una corrección mientras está en in_review, podés registrarla antes de ejecutar fix:
 
 ```bash
-./scripts/execution-state.sh frontend changes_requested --reason "Corregir la navegación por teclado antes de aceptar"
+python3 scripts/workflow.py state frontend changes_requested --execution --reason "Corregir la navegación por teclado antes de aceptar"
 ```
 
 ### 9. Aprobá la implementación y prepará Delivery
@@ -354,13 +384,13 @@ Cuando el profesional revise y acepte el resultado en in_review:
 
 ```bash
 python3 scripts/workflow.py approve frontend --execution --by "Ricardo"
-./scripts/check-stage.sh delivery
+python3 scripts/workflow.py check delivery
 ```
 
 La aprobación registra código, evidencia, plan y especificaciones. Para esta onepage estática solo hace falta frontend aprobado. Después, pedí al agente del chat que aplique la skill delivery y consolide DELIVERY.md con las evidencias reales. Cuando ese documento quede en in_review y lo aceptes:
 
 ```bash
-./scripts/approve-stage.sh delivery --by "Ricardo"
+python3 scripts/workflow.py approve delivery --by "Ricardo"
 ```
 
 Aprobar frontend y aprobar Delivery son decisiones distintas: la primera acepta la implementación; la segunda acepta la documentación y evidencia final de entrega. La skill delivery no publica la página por sí misma.
@@ -446,7 +476,7 @@ Estas tareas invocan la IA en modo consultivo. commit y pr redactan textos: no e
 Si necesitás rehacer un plan que ya estaba aprobado:
 
 ```bash
-./scripts/invalidate-stage.sh frontend --execution --reason "Cambió el alcance del plan"
+python3 scripts/workflow.py invalidate frontend --execution --reason "Cambió el alcance del plan"
 odiseo codex planning frontend "Prepará una nueva versión con el alcance actualizado"
 ```
 
@@ -461,29 +491,28 @@ Más detalle sobre proveedores, contexto y el protocolo de ejecución en [script
 - `.gitignore`: exclusiones de secretos, temporales y dependencias.
 - `.agents/rules/`: GENERAL, WORKFLOW, DOCUMENTATION, APPROVAL y SECURITY establecen las reglas comunes; FRONTEND y BACKEND las convenciones por capa; TESTING la verificación y evidencia.
 - `.agents/skills/<etapa>/SKILL.md`: instrucciones para producir el documento madre de cada etapa, sin generar código de aplicación ni aprobarlo.
-- `scripts/check-stage.sh`: comprueba dependencias e integridad; `--approved` exige aprobación del objetivo y `--execution` selecciona una capa técnica.
-- `scripts/stage-state.sh` y `execution-state.sh`: transiciones ordinarias metodológicas y técnicas.
-- `scripts/approve-stage.sh`, `reject-stage.sh` e `invalidate-stage.sh`: registran aprobación, rechazo o invalidación con propagación.
-- `scripts/validate-project.sh`: comprueba la coherencia global.
-- `odiseo`: entrada Bash portable para el comando global.
+- `scripts/workflow.py`: comprueba dependencias e integridad, transiciona estados y registra aprobaciones, rechazos e invalidaciones; `--execution` selecciona una capa técnica.
+- `odiseo.py`: lanzador Python de la CLI, compatible con macOS, Linux y Windows.
+- `odiseo` y los archivos `scripts/*.sh`: wrappers Bash de conveniencia para macOS/Linux.
+- `odiseo.cmd`: lanzador de Windows para PowerShell y `cmd.exe`.
 - `scripts/runtime.py`: integra tareas, proveedores, contexto y artefactos con los controles del proyecto.
 - `scripts/RUNTIME.md`: uso y contrato de esa integración.
 - `scripts/workflow.py`: implementación común de estados, hashes, grafo, historial y escrituras atómicas con bloqueo local.
-- `scripts/init-private.sh`: reconstruye archivos faltantes de .ai-private sin sobrescribir los existentes.
+- `scripts/init_private.py`: reconstruye archivos faltantes de .ai-private sin sobrescribir los existentes.
 - `frontend/`: código de la página. `backend/` queda reservado como opcional. `infrastructure/` contiene configuración de publicación cuando haga falta.
 - `tests/test_workflow.py`: pruebas de los controles en copias temporales. `tests/test_runtime.py` prueba proveedores simulados, contexto, rutas y ciclo de tareas; no llama a servicios reales ni aprueba el proyecto actual. Los README internos explican las carpetas que los contienen.
 
-`.ai-private/` es el espacio local del Bash: config contiene `providers.json` y `context.json`; prompts contiene PLANNING, FEATURE, REVIEW, DEBUG, REFACTOR y TESTING; planning contiene los planes por capa. context, sessions, reviews, reports, logs, metrics y tmp guardan contexto, sesiones, revisiones, informes, registros, métricas y temporales respectivamente.
+`.ai-private/` es el espacio local de la CLI: config contiene `providers.json` y `context.json`; prompts contiene PLANNING, FEATURE, REVIEW, DEBUG, REFACTOR y TESTING; planning contiene los planes por capa. context, sessions, reviews, reports, logs, metrics y tmp guardan contexto, sesiones, revisiones, informes, registros, métricas y temporales respectivamente.
 
 `templates/ai-private/` conserva las copias iniciales versionables de esos recursos. `.ai-private/` se excluye de Git; no se sincroniza automáticamente con templates. Copiar la evidencia útil a Delivery antes de cerrar la entrega. Para continuar una ejecución aprobada en otra máquina se necesita también el plan local exacto.
 
-Requisitos: Bash y Python 3.9+, sin dependencias externas; macOS/Linux o un entorno compatible como WSL. Los controles de estado son locales: `--by` registra un nombre, no autentica una identidad. Si hace falta separación técnica de aprobaciones, incorporar permisos separados, firmas o CI protegido. El bloqueo no coordina ediciones desde varias máquinas por Google Drive. Si se guarda el proyecto en una carpeta sincronizada, ignorar archivos en Git no impide su sincronización; no guardar secretos en .ai-private.
+Los controles de estado son locales: `--by` registra un nombre, no autentica una identidad. Si hace falta separación técnica de aprobaciones, incorporar permisos separados, firmas o CI protegido. El bloqueo evita ejecuciones simultáneas en el mismo equipo; no coordina ediciones desde varias máquinas por Google Drive. Si se guarda el proyecto en una carpeta sincronizada, ignorar archivos en Git no impide su sincronización; no guardar secretos en .ai-private.
 
 ## Verificación
 
 ```bash
-./scripts/validate-project.sh
+python3 scripts/workflow.py validate
 python3 -m unittest discover -s tests -v
 ```
 
-Validar comprueba la estructura y las aprobaciones vigentes; las etapas pendientes no necesitan estar completas. Las pruebas verifican el flujo en carpetas temporales, incluido el uso de docs/ libres y la entrega con solo frontend.
+Validar comprueba la estructura y las aprobaciones vigentes; las etapas pendientes no necesitan estar completas. En Windows PowerShell, reemplazá `python3` por `py -3`. Las pruebas verifican el flujo en carpetas temporales, incluido el uso de docs/ libres y la entrega con solo frontend.

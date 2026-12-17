@@ -2,7 +2,7 @@
 
 Diagnose and fix a reproducible defect.
 
-Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
+Read AGENTS.md and the applicable rules. Run `python3 scripts/workflow.py check <layer> --execution` before working. Follow the states and approvals described in the README.
 
 1. Document the case, expected result, observed result, and affected requirement.
 2. Identify the cause and make a focused correction.

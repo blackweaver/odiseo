@@ -1,3 +1,3 @@
 # .ai-private/prompts
 
-Technical instructions consumed by Bash/ai-cli.
+Technical instructions consumed by the Odiseo CLI.

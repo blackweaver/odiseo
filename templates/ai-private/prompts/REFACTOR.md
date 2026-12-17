@@ -2,7 +2,7 @@
 
 Improve structure while preserving approved behavior.
 
-Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
+Read AGENTS.md and the applicable rules. Run `python3 scripts/workflow.py check <layer> --execution` before working. Follow the states and approvals described in the README.
 
 1. Link the change to a specific goal and an approved plan.
 2. Identify invariants and tests that demonstrate preserved behavior.

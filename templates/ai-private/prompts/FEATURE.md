@@ -2,7 +2,7 @@
 
 Implement a feature from the approved plan.
 
-Read AGENTS.md and the applicable rules. Run `bash scripts/check-stage.sh <layer> --execution` before working. Follow the states and approvals described in the README.
+Read AGENTS.md and the applicable rules. Run `python3 scripts/workflow.py check <layer> --execution` before working. Follow the states and approvals described in the README.
 
 1. Check the integrity of the specification and plan, and verify that the layer is in the implementing state.
 2. Implement the planned scope with traceability to REQ-xxx and acceptance criteria.

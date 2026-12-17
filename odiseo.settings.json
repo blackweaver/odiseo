@@ -12,23 +12,23 @@
     "verifyDocumentIntegrity": true
   },
   "stages": {
-    "discovery": {
+    "analysis": {
       "order": 1,
       "status": "approved",
-      "skill": ".agents/skills/discovery/SKILL.md",
-      "directory": "stages/01-discovery",
-      "output": "DISCOVERY.md",
+      "skill": ".agents/skills/analysis/SKILL.md",
+      "directory": "stages/01-analysis",
+      "output": "ANALYSIS.md",
       "materials": "docs/",
       "requires": [],
       "contracts": [],
       "approval": {
         "approvedBy": "Ricardo",
-        "approvedAt": "2026-12-05T19:25:35.501876Z",
+        "approvedAt": "2026-12-17T14:49:39.491352Z",
         "notes": "",
-        "documentVersion": "0.3.0",
-        "documentHash": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82",
+        "documentVersion": "0.3.1",
+        "documentHash": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f",
         "documentHashes": {
-          "stages/01-discovery/DISCOVERY.md": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82"
+          "stages/01-analysis/ANALYSIS.md": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f"
         },
         "dependencyHashes": {},
         "executionApprovals": {}
@@ -118,6 +118,58 @@
             "dependencyHashes": {},
             "executionApprovals": {}
           }
+        },
+        {
+          "at": "2026-12-17T13:34:42.191600Z",
+          "from": "approved",
+          "to": "outdated",
+          "by": null,
+          "reason": "Renombre de Discovery a Analysis",
+          "previousApproval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-05T19:25:35.501876Z",
+            "notes": "",
+            "documentVersion": "0.3.0",
+            "documentHash": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82",
+            "documentHashes": {
+              "stages/01-discovery/DISCOVERY.md": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82"
+            },
+            "dependencyHashes": {},
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T14:49:03.601782Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:49:12.110900Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:49:39.491811Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T14:49:39.491352Z",
+            "notes": "",
+            "documentVersion": "0.3.1",
+            "documentHash": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f",
+            "documentHashes": {
+              "stages/01-analysis/ANALYSIS.md": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f"
+            },
+            "dependencyHashes": {},
+            "executionApprovals": {}
+          }
         }
       ]
     },
@@ -129,21 +181,21 @@
       "output": "REQUIREMENTS.md",
       "materials": "docs/",
       "requires": [
-        "discovery"
+        "analysis"
       ],
       "contracts": [],
       "approval": {
         "approvedBy": "Ricardo",
-        "approvedAt": "2026-12-08T17:09:06.704150Z",
+        "approvedAt": "2026-12-17T14:50:55.472230Z",
         "notes": "",
-        "documentVersion": "0.2.0",
-        "documentHash": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd",
+        "documentVersion": "0.2.1",
+        "documentHash": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2",
         "documentHashes": {
-          "stages/02-requirements/REQUIREMENTS.md": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd"
+          "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
         },
         "dependencyHashes": {
-          "discovery": {
-            "stages/01-discovery/DISCOVERY.md": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82"
+          "analysis": {
+            "stages/01-analysis/ANALYSIS.md": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f"
           }
         },
         "executionApprovals": {}
@@ -206,12 +258,72 @@
             },
             "executionApprovals": {}
           }
+        },
+        {
+          "at": "2026-12-17T13:34:42.191602Z",
+          "from": "approved",
+          "to": "outdated",
+          "by": null,
+          "reason": "Renombre de Discovery a Analysis",
+          "previousApproval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-08T17:09:06.704150Z",
+            "notes": "",
+            "documentVersion": "0.2.0",
+            "documentHash": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd",
+            "documentHashes": {
+              "stages/02-requirements/REQUIREMENTS.md": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd"
+            },
+            "dependencyHashes": {
+              "discovery": {
+                "stages/01-discovery/DISCOVERY.md": "sha256:d6c19433e74f6303d4c0e5f95eaa2367297439e6a898b3ff7c83f641aa267b82"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T14:50:55.241245Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:50:55.342568Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:50:55.472718Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T14:50:55.472230Z",
+            "notes": "",
+            "documentVersion": "0.2.1",
+            "documentHash": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2",
+            "documentHashes": {
+              "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+            },
+            "dependencyHashes": {
+              "analysis": {
+                "stages/01-analysis/ANALYSIS.md": "sha256:084f36d5cfad3bc401207c4ebb87ea8e6e9692a3e258409e2751759439e77f0f"
+              }
+            },
+            "executionApprovals": {}
+          }
         }
       ]
     },
     "design": {
       "order": 3,
-      "status": "in_review",
+      "status": "approved",
       "skill": ".agents/skills/design/SKILL.md",
       "directory": "stages/03-design",
       "output": "DESIGN.md",
@@ -220,7 +332,22 @@
         "requirements"
       ],
       "contracts": [],
-      "approval": null,
+      "approval": {
+        "approvedBy": "Ricardo",
+        "approvedAt": "2026-12-17T16:30:52.852926Z",
+        "notes": "",
+        "documentVersion": "0.7.0",
+        "documentHash": "sha256:4c1f08ea41580294f427aa8aeb29710da4d58cf24c1835b11c1b7b0f50e9e86b",
+        "documentHashes": {
+          "stages/03-design/DESIGN.md": "sha256:4c1f08ea41580294f427aa8aeb29710da4d58cf24c1835b11c1b7b0f50e9e86b"
+        },
+        "dependencyHashes": {
+          "requirements": {
+            "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+          }
+        },
+        "executionApprovals": {}
+      },
       "history": [
         {
           "at": "2026-12-08T17:28:27.185346Z",
@@ -277,12 +404,250 @@
           "to": "in_review",
           "by": null,
           "reason": null
+        },
+        {
+          "at": "2026-12-15T11:32:22.867667Z",
+          "from": "in_review",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-15T12:38:14.128461Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-15T12:46:08.222425Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-15T12:46:08.221739Z",
+            "notes": "",
+            "documentVersion": "0.5.0",
+            "documentHash": "sha256:b3b1bc2b4452696bb4a84185448a19a7bd9bf2a9c811a2b0000acbc8b372a2ba",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:b3b1bc2b4452696bb4a84185448a19a7bd9bf2a9c811a2b0000acbc8b372a2ba"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-15T15:35:05.001000Z",
+          "from": "approved",
+          "to": "outdated",
+          "by": null,
+          "reason": "Iteración visual del prototipo desktop solicitada por Ricardo",
+          "previousApproval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-15T12:46:08.221739Z",
+            "notes": "",
+            "documentVersion": "0.5.0",
+            "documentHash": "sha256:b3b1bc2b4452696bb4a84185448a19a7bd9bf2a9c811a2b0000acbc8b372a2ba",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:b3b1bc2b4452696bb4a84185448a19a7bd9bf2a9c811a2b0000acbc8b372a2ba"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:76d293fbaef6b2b8bbbf66a20ee3f9dadeca0e7133a1e3a0a8761ed1353df1bd"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-15T15:35:05.097837Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": "Ajustes al header, tipografía, hero y footer del prototipo desktop"
+        },
+        {
+          "at": "2026-12-15T15:40:37.484124Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": "Prototipo desktop actualizado con cambios visuales solicitados"
+        },
+        {
+          "at": "2026-12-17T13:34:42.191550Z",
+          "from": "in_review",
+          "to": "outdated",
+          "by": null,
+          "reason": "Renombre de Discovery a Analysis"
+        },
+        {
+          "at": "2026-12-17T14:51:04.867671Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:51:04.962324Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:51:05.097117Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T14:51:05.096574Z",
+            "notes": "",
+            "documentVersion": "0.5.0",
+            "documentHash": "sha256:f8db5a62f3c119819944f48c52ffc956c7c88e2456bd581623ccaa609f2607bc",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:f8db5a62f3c119819944f48c52ffc956c7c88e2456bd581623ccaa609f2607bc"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T14:53:00.015326Z",
+          "from": "approved",
+          "to": "outdated",
+          "by": null,
+          "reason": "Mistake running stage",
+          "previousApproval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T14:51:05.096574Z",
+            "notes": "",
+            "documentVersion": "0.5.0",
+            "documentHash": "sha256:f8db5a62f3c119819944f48c52ffc956c7c88e2456bd581623ccaa609f2607bc",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:f8db5a62f3c119819944f48c52ffc956c7c88e2456bd581623ccaa609f2607bc"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T14:53:27.280907Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T14:53:38.804347Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T15:48:11.245512Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T15:48:11.244975Z",
+            "notes": "",
+            "documentVersion": "0.6.0",
+            "documentHash": "sha256:4b021ba0760b91deee477fd93879f0bb7cdfeb84bd927244e41a8eb859364e14",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:4b021ba0760b91deee477fd93879f0bb7cdfeb84bd927244e41a8eb859364e14"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T16:12:21.777812Z",
+          "from": "approved",
+          "to": "outdated",
+          "by": null,
+          "reason": "Se amplían los prototipos finales con variantes específicas para móvil y tablet a partir de la revisión responsive solicitada.",
+          "previousApproval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T15:48:11.244975Z",
+            "notes": "",
+            "documentVersion": "0.6.0",
+            "documentHash": "sha256:4b021ba0760b91deee477fd93879f0bb7cdfeb84bd927244e41a8eb859364e14",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:4b021ba0760b91deee477fd93879f0bb7cdfeb84bd927244e41a8eb859364e14"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+              }
+            },
+            "executionApprovals": {}
+          }
+        },
+        {
+          "at": "2026-12-17T16:12:33.082400Z",
+          "from": "outdated",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T16:27:49.540265Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T16:30:52.853659Z",
+          "from": "in_review",
+          "to": "approved",
+          "by": "Ricardo",
+          "reason": null,
+          "approval": {
+            "approvedBy": "Ricardo",
+            "approvedAt": "2026-12-17T16:30:52.852926Z",
+            "notes": "",
+            "documentVersion": "0.7.0",
+            "documentHash": "sha256:4c1f08ea41580294f427aa8aeb29710da4d58cf24c1835b11c1b7b0f50e9e86b",
+            "documentHashes": {
+              "stages/03-design/DESIGN.md": "sha256:4c1f08ea41580294f427aa8aeb29710da4d58cf24c1835b11c1b7b0f50e9e86b"
+            },
+            "dependencyHashes": {
+              "requirements": {
+                "stages/02-requirements/REQUIREMENTS.md": "sha256:ad4531b3c91c914d1655bdd963f6f53e2d2fb018acf1598879237671a07396b2"
+              }
+            },
+            "executionApprovals": {}
+          }
         }
       ]
     },
     "architecture": {
       "order": 4,
-      "status": "pending",
+      "status": "in_review",
       "skill": ".agents/skills/architecture/SKILL.md",
       "directory": "stages/04-architecture",
       "output": "ARCHITECTURE.md",
@@ -293,7 +658,50 @@
       ],
       "contracts": [],
       "approval": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-17T16:31:20.906568Z",
+          "from": "pending",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T16:33:13.471404Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T16:51:10.922074Z",
+          "from": "in_review",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T16:53:37.689539Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T17:00:48.417030Z",
+          "from": "in_review",
+          "to": "in_progress",
+          "by": null,
+          "reason": null
+        },
+        {
+          "at": "2026-12-17T17:01:17.198597Z",
+          "from": "in_progress",
+          "to": "in_review",
+          "by": null,
+          "reason": null
+        }
+      ]
     },
     "specification": {
       "order": 5,

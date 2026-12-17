@@ -1,5 +1,5 @@
 {
-  "note": "Active context selection by task family. The runtime always includes AGENTS.md, common rules, the approved specification and, except for planning, the approved layer plan. No exclusion may remove a required contract.",
+  "note": "Active context selection by task family. The runtime always includes AGENTS.md, common rules, approved Specification with its TCK-xxx tickets and declared contracts, and, except for planning, the approved layer plan. No exclusion may remove a required contract.",
   "maxChars": 120000,
   "maxFileChars": 16000,
   "maxSourceFiles": 30,

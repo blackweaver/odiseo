@@ -12,12 +12,12 @@
     "verifyDocumentIntegrity": true
   },
   "stages": {
-    "discovery": {
+    "analysis": {
       "order": 1,
       "status": "pending",
-      "skill": ".agents/skills/discovery/SKILL.md",
-      "directory": "stages/01-discovery",
-      "output": "DISCOVERY.md",
+      "skill": ".agents/skills/analysis/SKILL.md",
+      "directory": "stages/01-analysis",
+      "output": "ANALYSIS.md",
       "materials": "docs/",
       "requires": [],
       "contracts": [],
@@ -32,7 +32,7 @@
       "output": "REQUIREMENTS.md",
       "materials": "docs/",
       "requires": [
-        "discovery"
+        "analysis"
       ],
       "contracts": [],
       "approval": null,

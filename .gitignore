@@ -20,3 +20,8 @@ test-results/
 *.log
 .odiseo-*.tmp
 video-ia-odiseo.mp4
+stages/01-analysis/docs/infografia-2.mp4
+.gitignore
+.gitignore
+stages/01-analysis/docs/infografia-final.mp4
+stages/01-analysis/docs/infografia.mp4

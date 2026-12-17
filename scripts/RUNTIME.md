@@ -1,6 +1,6 @@
 # Ejecución integrada de Odiseo
 
-El archivo `odiseo` es el punto de entrada Bash y puede instalarse en ~/bin. Localiza el proyecto por `odiseo.settings.json` y ejecuta el `scripts/runtime.py` de ese proyecto. No requiere que el ejecutable global esté dentro del repositorio. `ODISEO_PROJECT_ROOT` permite elegir otra raíz explícitamente.
+`odiseo.py` es el punto de entrada Python multiplataforma. En macOS/Linux se ejecuta con `python3 odiseo.py`; en Windows PowerShell, con `py -3 .\odiseo.py`. `odiseo.cmd` permite instalar un comando global de Windows junto con `odiseo.py`. El archivo `odiseo` sigue disponible como wrapper Bash para macOS/Linux. Todos encuentran el proyecto por `odiseo.settings.json` y ejecutan su `scripts/runtime.py`. `ODISEO_PROJECT_ROOT` permite elegir otra raíz explícitamente.
 
 ## Comandos
 
@@ -13,11 +13,11 @@ odiseo --dry-run codex planning frontend "Mostrá el contexto que recibiría el 
 odiseo --model MODELO codex planning frontend "Prepará el plan"
 ```
 
-Se conservan codex, claude, copilot y cursor como proveedores y los argumentos de sus CLI usados por la versión anterior. La ejecución hereda la terminal del usuario; el runtime termina y actualiza el estado cuando finaliza el proceso del proveedor. Cursor conserva la presentación de texto incremental. No se necesitan jq ni paquetes Python adicionales.
+Se conservan codex, claude, copilot y cursor como proveedores y los argumentos de sus CLI usados por la versión anterior. La ejecución hereda la terminal del usuario; el runtime termina y actualiza el estado cuando finaliza el proceso del proveedor. Cursor conserva la presentación de texto incremental. No se necesitan jq, Bash en Windows ni paquetes Python adicionales. Python 3.9 o posterior es el único requisito de runtime.
 
 Las tareas técnicas siempre reciben la capa después de la tarea. planning usa PLANNING.md; feature y playwright-test usan FEATURE.md; fix y debug usan DEBUG.md; refactor, lint y types usan REFACTOR.md; test, testing y playwright-debug usan TESTING.md; review, audit y suggestions usan REVIEW.md. Son los archivos de `.ai-private/prompts/`, con respaldo de lectura en `templates/ai-private/prompts/` si aún no se creó el espacio local.
 
-chat, explain, commit y pr son consultas sin transición de workflow. Pueden omitir la capa. commit y pr redactan contenido; no hacen commits ni publican PRs. Un texto libre después del proveedor conserva el modo chat. No se ejecutan los comandos npm ni se cargan las instrucciones de otro proyecto que estaban incrustados en el Bash anterior.
+chat, explain, commit y pr son consultas sin transición de workflow. Pueden omitir la capa. commit y pr redactan contenido; no hacen commits ni publican PRs. Un texto libre después del proveedor conserva el modo chat. No se ejecutan los comandos npm ni se cargan las instrucciones de otro proyecto que estaban incrustados en el lanzador anterior.
 
 ## Controles y transiciones
 
@@ -67,6 +67,8 @@ Selectores disponibles: approved-specification, relevant-specification, relevant
 
 Cada sección también puede incluir `files`, un array de rutas relativas para contexto adicional. Se aplican `exclude`, maxChars, maxFileChars y maxSourceFiles. Los archivos de código se seleccionan dentro de la capa; se omiten dependencias, builds, binarios no legibles y .env*. Los diffs se limitan a archivos permitidos. Los planes y prompts de ejecución se incluyen por sus rutas explícitas; no se recorren sesiones ni logs como código. El runtime registra qué archivos cargó y cuáles omitió.
 
+Planning recibe Specification aprobada y sus contratos declarados. Los materiales de `stages/05-specification/docs/` no se cargan automáticamente. La skill Specification debe incorporar en `SPECIFICATION.md` el contexto relevante y el backlog de tickets TCK-xxx. Si un archivo adicional contiene tickets normativos, declararlo en `contracts` para incluirlo en la aprobación y el contexto técnico.
+
 ## Artefactos por ejecución
 
 Cada invocación real crea un identificador único y guarda:
@@ -81,7 +83,7 @@ Cada invocación real crea un identificador único y guarda:
 
 El plan se escribe exactamente en planFile y la evidencia de pruebas en evidenceFile del JSON. El código de aplicación se escribe en directory de la capa.
 
-Planning genera por defecto también un HTML/CSS/JS navegable y autocontenido junto al plan: PLAN.md y PLAN.html, o el mismo nombre base si planFile tiene otro nombre. Se conserva el prompt original de presentación profesional con layout, colores, filtros y gráficos, y las instrucciones sobre arquitectura, archivos, riesgos, orden, pruebas y PRs pequeñas. El HTML debe representar el mismo plan, permitir navegarlo y no inventar métricas. PLAN.md sigue siendo el contrato de implementación.
+Planning genera por defecto también un HTML/CSS/JS navegable y autocontenido junto al plan: PLAN.md y PLAN.html, o el mismo nombre base si planFile tiene otro nombre. El plan desglosa los tickets TCK-xxx de Specification en tareas técnicas, conserva sus relaciones con REQ-xxx y define archivos, dependencias, riesgos, orden, pruebas y PRs pequeñas. Puede agrupar tickets o crear subtareas de planificación, manteniendo la trazabilidad y los criterios aprobados. No amplía el alcance de Specification. El HTML debe representar el mismo plan, permitir navegar tickets y tareas y no inventar métricas. PLAN.md es el plan técnico aprobado que utilizarán las tareas de implementación. Specification sigue siendo la fuente de alcance y aceptación.
 
 El runtime proporciona la ruta html en el JSON de ejecución y comprueba que el archivo exista, no esté vacío, se haya actualizado y tenga una estructura HTML completa antes de aceptar la tarea. La navegabilidad y fidelidad del contenido se revisan humanamente. `--planning false` permite omitirlo explícitamente. En las demás tareas el HTML sigue desactivado por defecto; `--planning true` lo solicita junto al informe. La ruta también queda registrada en la sesión. Los proveedores reciben el protocolo de cierre en el prompt; el usuario no necesita completar esos JSON manualmente.
 
